@@ -790,7 +790,7 @@
       return
     }
     window
-      .fetch('data/prompts.json', { headers: { Accept: 'application/json' } })
+      .fetch('/library/data/prompts.json', { headers: { Accept: 'application/json' } })
       .then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status)
         return res.json()
