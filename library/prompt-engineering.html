@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<meta name="description" content="The X Spark Claude Skills Library: search, preview and download reusable Claude Skills for development, design and business work." />
+<meta name="description" content="The X Spark library of Claude Skills and Agents: search, preview and download them for development, design and business work." />
 <link rel="icon" type="image/png" href="/library/assets/favicon.png" />
 <title>Prompt Engineering · X Spark Library</title>
 <link rel="stylesheet" href="/library/assets/globals.css" />
@@ -13,34 +13,40 @@
 </head>
 <body class="antialiased overflow-x-hidden skills-page">
 <div class="lib"><a href="#lib-content" class="lib-skip">Skip to content</a><nav class="lib-nav" aria-label="Documentation library"><a class="lib-nav__brand" href="/library/index.html"><span class="lib-nav__mark" aria-hidden="true">XS</span><span class="lib-nav__wordmark">X SPARK <span>/ Library</span></span></a><ul class="lib-nav__links"><li><a class="lib-nav__link" href="/library/index.html">Library</a></li><li><a class="lib-nav__link" href="/library/devops-strategy.html">DevOps Strategy</a></li><li><a class="lib-nav__link" href="/library/xs-card-gtm-strategy.html">Go To Market</a></li><li><a class="lib-nav__link" href="/library/delivery-framework.html">Delivery Framework</a></li><li><a class="lib-nav__link" aria-current="page" href="/library/prompt-engineering.html">Prompt Engineering</a></li></ul><span class="lib-nav__spacer"></span><a class="lib-nav__out" href="/" aria-label="Back to X Spark home">← Home</a></nav><div class="ws" id="ws">
-<aside class="ws-side" id="ws-side" aria-label="Skill list">
-<div class="ws-side__head"><h2>Skills <span id="side-count"></span></h2><button type="button" class="ws-icon" id="side-close" aria-label="Hide skill list">✕</button></div>
-<button type="button" class="ws-home" id="side-home">⌕ Search all skills</button>
-<label for="side-filter" class="lib-sr-only">Filter skill names</label>
+<aside class="ws-side" id="ws-side" aria-label="Component list">
+<div class="ws-side__head"><h2><span id="side-title">All</span> <span id="side-count"></span></h2><button type="button" class="ws-icon" id="side-close" aria-label="Hide list">✕</button></div>
+<label class="ws-sort">Sort <select id="side-sort"></select></label>
+<button type="button" class="ws-home" id="side-home">⌕ Search the library</button>
+<label for="side-filter" class="lib-sr-only">Filter by name</label>
 <input type="search" id="side-filter" class="ws-input" placeholder="Filter by name" autocomplete="off" />
 <ul class="ws-list" id="side-list"></ul>
 </aside>
 <div class="ws-scrim" id="ws-scrim"></div>
 <main class="ws-main" id="lib-content">
 <div class="ws-top">
-<button type="button" class="ws-icon" id="side-open" aria-controls="ws-side" aria-expanded="true" aria-label="Toggle skill list">☰</button>
-<div class="ws-cats" id="skills-cats" role="group" aria-label="Filter by category"></div>
+<button type="button" class="ws-icon" id="side-open" aria-controls="ws-side" aria-expanded="true" aria-label="Toggle list">☰</button>
+<div class="ws-types" id="ws-types" role="group" aria-label="Component type"><button type="button" data-type="" aria-pressed="true">All</button><button type="button" data-type="skills" aria-pressed="false">Skills</button><button type="button" data-type="agents" aria-pressed="false">Agents</button></div>
+<span class="ws-spacer"></span>
 <button type="button" class="ws-icon ws-cats-toggle" id="cats-toggle" aria-expanded="false">All categories</button>
 </div>
+<div class="ws-catbar"><div class="ws-cats" id="skills-cats" role="group" aria-label="Filter by category"></div></div>
 <div class="ws-scroll" id="ws-scroll">
 <section class="ws-search" id="view-search">
-<p class="lib-kicker"><b>X SPARK</b> · CLAUDE SKILLS LIBRARY</p>
-<h1>What skill are you looking for?</h1>
-<p class="ws-sub" id="ws-sub">Loading the skills catalogue…</p>
-<div class="ws-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.2 15.2 20 20"></path></svg><label for="skills-search" class="lib-sr-only">Search skills</label><input id="skills-search" type="search" placeholder="Search skills by name, task, technology or description..." autocomplete="off" /></div>
-<noscript><p>The skills catalogue needs JavaScript. Enable it to browse and download skills.</p></noscript>
+<p class="lib-kicker"><b>X SPARK</b> · CLAUDE SKILLS &amp; AGENTS</p>
+<h1>What skill or agent are you looking for?</h1>
+<p class="ws-sub" id="ws-sub">Loading the catalogue…</p>
+<div class="ws-searchwrap" id="searchwrap">
+<div class="ws-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"></circle><path d="M15.2 15.2 20 20"></path></svg><label for="skills-search" class="lib-sr-only">Search skills and agents</label><input id="skills-search" type="search" role="combobox" aria-expanded="false" aria-controls="suggest-list" aria-autocomplete="list" placeholder="Search by name, task, technology or description..." autocomplete="off" /></div>
+<div class="ws-suggest" id="suggest" hidden><p id="suggest-title"></p><ul class="ws-suggest__list" id="suggest-list" role="listbox" aria-label="Suggestions"></ul></div>
+</div>
+<noscript><p>The catalogue needs JavaScript. Enable it to browse and download.</p></noscript>
 <div id="results" hidden>
-<div class="ws-results__head"><p id="skills-count" role="status" aria-live="polite"></p><label>Sort <select id="skills-sort"></select></label></div>
+<div class="ws-results__head"><p id="skills-count" role="status" aria-live="polite"></p></div>
 <ul class="ws-results" id="results-list"></ul>
-<div class="lib-empty" id="skills-empty" hidden><p>No skills match your search. Try a broader term or another category.</p><button type="button" class="skills-btn" id="skills-reset">Clear search and filters</button></div>
+<div class="lib-empty" id="skills-empty" hidden><p>Nothing matches your search. Try a broader term or another category.</p><button type="button" class="skills-btn" id="skills-reset">Clear search and filters</button></div>
 <div class="ws-more"><button type="button" class="skills-btn" id="skills-more" hidden>Load more</button></div>
 </div>
-<p class="ws-note">Third-party skills from <a href="https://www.aitmpl.com/" target="_blank" rel="noopener noreferrer">AI Templates</a> (<a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer">claude-code-templates</a>), not written or reviewed by X Spark. They can include scripts Claude may run, so read a skill before installing it.</p>
+<p class="ws-note">Third-party skills and agents from <a href="https://www.aitmpl.com/" target="_blank" rel="noopener noreferrer">AI Templates</a> (<a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener noreferrer">claude-code-templates</a>), not written or reviewed by X Spark. They can include scripts Claude may run, so read one before installing it.</p>
 </section>
 <article class="ws-detail" id="view-detail" hidden></article>
 </div>
@@ -48,6 +54,7 @@
 </div>
 <div class="skills-toast" id="skills-toast" role="status" aria-live="polite" hidden></div>
 </div>
+<script src="/library/assets/names.js" defer></script>
 <script src="/library/assets/skills.js" defer></script>
 </body>
 </html>

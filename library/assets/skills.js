@@ -1,18 +1,22 @@
-/* X Spark Library — Claude Skills Library (prompt-engineering.html).
-   Reads /library/data/claude-skills.json (built by scripts/update-claude-skills.js).
-   Skill content is untrusted: it only reaches the DOM through textContent or
+/* X Spark Library — Claude Skills and Agents (prompt-engineering.html).
+   Reads /library/data/claude-skills.json and claude-agents.json (built by
+   scripts/update-claude-skills.js). Display names come from names.js.
+   Component content is untrusted: it only reaches the DOM through textContent or
    through markdown(), which escapes everything before adding its own tags. */
 ;(function () {
   'use strict'
 
   var DATA = '/library/data/'
   var PAGE = 30
-  var LABELS = { 'ai-research': 'AI Research', 'ai-maestro': 'AI Maestro', sap: 'SAP', git: 'Git', pocketbase: 'PocketBase', doordash: 'DoorDash', 'soft-eng-skills': 'Software Engineering', 'open-banking-io': 'Open Banking' }
+  var SUGGESTIONS = 8
+  var TYPES = { skills: 'Skill', agents: 'Agent' }
+  var LABELS = { 'ai-research': 'AI Research', 'ai-maestro': 'AI Maestro', sap: 'SAP', git: 'Git', pocketbase: 'PocketBase', doordash: 'DoorDash', 'soft-eng-skills': 'Software Engineering', 'open-banking-io': 'Open Banking', 'api-graphql': 'API & GraphQL', 'data-ai': 'Data & AI', 'devops-infrastructure': 'DevOps & Infrastructure', 'blockchain-web3': 'Blockchain & Web3' }
 
   var skills = []
   var matches = []
   var shown = 0
-  var state = { q: '', cat: '', sort: 'popular', side: '', skill: null }
+  var state = { q: '', type: '', cat: '', sort: 'popular', side: '', skill: null }
+  var option = -1
   var byId = {}
   var searchScroll = 0
   var mobile = window.matchMedia('(max-width: 860px)')
@@ -26,7 +30,7 @@
     return node
   }
   function label(slug) {
-    return LABELS[slug] || String(slug).split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1) }).join(' ')
+    return LABELS[slug] || window.displayName(slug)
   }
   function safeUrl(url) { return /^https:\/\//i.test(url || '') ? url : null }
   function external(url, text, cls) {
@@ -102,13 +106,13 @@
 
   function download(skill, button) {
     var severity = skill.securityScan && skill.securityScan.severity
-    if (/^(HIGH|CRITICAL)$/.test(severity || '') && !window.confirm('The catalogue’s automated scan rates "' + skill.name + '" as ' + severity + ' risk.\n\nRead its content before using it. Download anyway?')) return
+    if (/^(HIGH|CRITICAL)$/.test(severity || '') && !window.confirm('The catalogue’s automated scan rates "' + skill.title + '" as ' + severity + ' risk.\n\nRead its content before using it. Download anyway?')) return
     button.disabled = true
     load(skill).then(function (b) {
       var base = skill.name.replace(/[^A-Za-z0-9._-]+/g, '-')
       var single = b.files.length === 1
       var blob = single ? new Blob([bytes(b.files[0])], { type: 'text/markdown' }) : zip(base, b.files)
-      var filename = single ? base + '-SKILL.md' : base + '.zip'
+      var filename = single ? base + (skill.type === 'skills' ? '-SKILL.md' : '.md') : base + '.zip'
       var url = URL.createObjectURL(blob)
       var a = el('a', { href: url, download: filename })
       document.body.append(a)
@@ -205,22 +209,119 @@
     if (skill.licenseBasis === 'repository') return 'Not declared (repository: MIT)'
     return skill.license || 'Not declared'
   }
+  function typeTag(item) {
+    return el('span', { className: 'skills-tag ws-type ws-type--' + item.type, textContent: TYPES[item.type] })
+  }
+  function countText(item) {
+    return item.installs == null ? 'Downloads not recorded' : item.installs.toLocaleString() + (item.installs === 1 ? ' download' : ' downloads')
+  }
   function downloadButton(skill) {
     if (!skill.bundle) return null
-    var button = el('button', { type: 'button', className: 'skills-btn skills-btn--main', textContent: 'Download Skill' })
+    var button = el('button', { type: 'button', className: 'skills-btn skills-btn--main', textContent: 'Download ' + TYPES[skill.type] })
     button.onclick = function () { download(skill, button) }
     return button
   }
+  function inScope(s) { return (!state.type || s.type === state.type) && (!state.cat || s.category === state.cat) }
   function matching(query) {
     var terms = query.toLowerCase().split(/\s+/).filter(Boolean)
     return skills.filter(function (s) {
-      return (!state.cat || s.category === state.cat) && terms.every(function (t) { return s.haystack.indexOf(t) !== -1 })
+      return inScope(s) && terms.every(function (t) { return s.haystack.indexOf(t) !== -1 })
     })
   }
+  function byName(a, b) { return a.title.localeCompare(b.title) || a.id.localeCompare(b.id) }
   var sorters = {
-    popular: function (a, b) { return (b.installs || 0) - (a.installs || 0) || a.name.localeCompare(b.name) },
-    az: function (a, b) { return a.name.localeCompare(b.name) },
-    za: function (a, b) { return b.name.localeCompare(a.name) },
+    // Items without a recorded count go last.
+    popular: function (a, b) { return (b.installs == null ? -1 : b.installs) - (a.installs == null ? -1 : a.installs) || byName(a, b) },
+    az: byName,
+    za: function (a, b) { return byName(b, a) },
+  }
+  /* Matches in the name come first, each group in the chosen order. */
+  function search(query, sort) {
+    var found = matching(query).sort(sorters[sort])
+    var q = query.toLowerCase().trim().replace(/[\s-]+/g, ' ')
+    if (!q) return found
+    function named(s) { return s.names.indexOf(q) !== -1 }
+    return found.filter(named).concat(found.filter(function (s) { return !named(s) }))
+  }
+
+  /* ------------------------------------------------------------- suggestions */
+  function popular() {
+    var ranked = skills.filter(function (s) { return inScope(s) && s.installs != null }).sort(sorters.popular)
+    if (state.type) return ranked.slice(0, SUGGESTIONS)
+    // Under "All", show the leaders of both kinds.
+    var half = SUGGESTIONS / 2
+    return ranked.filter(function (s) { return s.type === 'skills' }).slice(0, half)
+      .concat(ranked.filter(function (s) { return s.type === 'agents' }).slice(0, half))
+      .sort(sorters.popular)
+  }
+  function renderSuggestions() {
+    var typed = !!state.q.trim()
+    var all = typed ? search(state.q, 'popular') : popular()
+    var items = all.slice(0, SUGGESTIONS).map(function (s) {
+      var li = el('li', { id: 'opt-' + s.id.replace(/[^A-Za-z0-9]/g, '-'), role: 'option' }, [
+        el('span', { className: 'ws-result__top' }, [el('strong', { textContent: s.title }), typeTag(s), el('span', { className: 'skills-tag', textContent: label(s.category) }), el('small', { textContent: countText(s) })]),
+        el('span', { className: 'ws-result__desc', textContent: s.description || 'No description provided.' }),
+      ])
+      li.onclick = function () { closeSuggestions(); go(s.id) }
+      return li
+    })
+    if (all.length > items.length && typed) {
+      var rest = el('li', { id: 'opt-all', role: 'option', className: 'ws-suggest__all', textContent: 'See all ' + all.length.toLocaleString() + ' results' })
+      rest.onclick = function () { closeSuggestions() }
+      items.push(rest)
+    }
+    $('suggest-title').textContent = typed ? (all.length ? 'Matching results' : 'No matches. Try a broader term or another category.') : 'Popular suggestions'
+    $('suggest-list').textContent = ''
+    $('suggest-list').append.apply($('suggest-list'), items)
+    setOption(-1)
+  }
+  function setOption(next) {
+    var items = $('suggest-list').children
+    option = items.length ? (next + items.length + 1) % (items.length + 1) : -1
+    if (option === items.length || next === -1) option = -1
+    Array.prototype.forEach.call(items, function (li, i) { li.setAttribute('aria-selected', String(i === option)) })
+    if (option >= 0) {
+      $('skills-search').setAttribute('aria-activedescendant', items[option].id)
+      items[option].scrollIntoView({ block: 'nearest' })
+    } else $('skills-search').removeAttribute('aria-activedescendant')
+  }
+  function openSuggestions() {
+    if (!skills.length) return
+    if ($('suggest').hidden) renderSuggestions()
+    $('suggest').hidden = false
+    $('skills-search').setAttribute('aria-expanded', 'true')
+  }
+  function closeSuggestions() {
+    $('suggest').hidden = true
+    $('skills-search').setAttribute('aria-expanded', 'false')
+    $('skills-search').removeAttribute('aria-activedescendant')
+  }
+  function searchKeys(e) {
+    var isOpen = !$('suggest').hidden
+    var count = $('suggest-list').children.length
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault()
+      if (!isOpen) return openSuggestions()
+      var step = e.key === 'ArrowDown' ? 1 : -1
+      var next = option < 0 ? (step > 0 ? 0 : count - 1) : option + step
+      if (next >= 0 && next < count) setOption(next)
+    } else if (e.key === 'Enter') {
+      e.preventDefault()
+      flush()
+      if (isOpen && option >= 0) $('suggest-list').children[option].click()
+      else closeSuggestions()
+    } else if (e.key === 'Escape' && isOpen) {
+      e.preventDefault()
+      closeSuggestions()
+    } else if (e.key === 'Tab') closeSuggestions()
+  }
+  var timer
+  function flush() {
+    clearTimeout(timer)
+    if (state.q === $('skills-search').value) return
+    state.q = $('skills-search').value
+    renderResults()
+    renderSuggestions()
   }
 
   /* ----------------------------------------------------------------- sidebar */
@@ -234,15 +335,18 @@
   function renderSidebar() {
     var needle = state.side.toLowerCase().trim()
     var list = skills.filter(function (s) {
-      return (!state.cat || s.category === state.cat) && (!needle || s.name.toLowerCase().indexOf(needle) !== -1 || s.name.toLowerCase().replace(/-/g, ' ').indexOf(needle) !== -1)
-    })
+      return inScope(s) && (!needle || s.names.indexOf(needle.replace(/-/g, ' ')) !== -1)
+    }).sort(sorters[state.sort])
     var nodes = list.map(function (s) {
-      var b = el('button', { type: 'button', textContent: s.name, title: s.name + ' · ' + label(s.category), tabIndex: -1 })
+      var b = el('button', { type: 'button', title: s.title + ' · ' + TYPES[s.type] + ' · ' + label(s.category) + ' · ' + countText(s), tabIndex: -1 }, [
+        el('span', { textContent: s.title }),
+        state.type ? null : el('small', { className: 'ws-type--' + s.type, textContent: TYPES[s.type] }),
+      ])
       b.dataset.id = s.id
       return el('li', {}, [b])
     })
     $('side-list').textContent = ''
-    $('side-list').append.apply($('side-list'), nodes.length ? nodes : [el('li', { className: 'ws-list__empty', textContent: 'No skill names match.' })])
+    $('side-list').append.apply($('side-list'), nodes.length ? nodes : [el('li', { className: 'ws-list__empty', textContent: 'No names match.' })])
     $('side-count').textContent = list.length.toLocaleString()
     markCurrent()
   }
@@ -272,7 +376,7 @@
     var next = matches.slice(shown, shown + PAGE)
     $('results-list').append.apply($('results-list'), next.map(function (s) {
       var b = el('button', { type: 'button' }, [
-        el('span', { className: 'ws-result__top' }, [el('strong', { textContent: s.name }), el('span', { className: 'skills-tag', textContent: label(s.category) }), scanTag(s)]),
+        el('span', { className: 'ws-result__top' }, [el('strong', { textContent: s.title }), typeTag(s), el('span', { className: 'skills-tag', textContent: label(s.category) }), scanTag(s)]),
         el('span', { className: 'ws-result__desc', textContent: s.description || 'No description provided.' }),
       ])
       b.onclick = function () { go(s.id) }
@@ -282,26 +386,63 @@
     $('skills-more').hidden = shown >= matches.length
     $('skills-more').textContent = 'Load more (' + (matches.length - shown) + ' remaining)'
   }
+  function noun(n) {
+    var word = state.type ? TYPES[state.type].toLowerCase() : 'result'
+    return n.toLocaleString() + ' ' + word + (n === 1 ? '' : 's')
+  }
   function renderResults() {
     var active = !!(state.q.trim() || state.cat)
     $('view-search').classList.toggle('has-results', active)
     $('results').hidden = !active
     $('results-list').textContent = ''
-    matches = active ? matching(state.q).sort(sorters[state.sort]) : []
-    // Name matches come first while searching.
-    var q = state.q.toLowerCase().trim().replace(/\s+/g, '-')
-    if (q) matches = matches.filter(function (s) { return s.name.indexOf(q) !== -1 }).concat(matches.filter(function (s) { return s.name.indexOf(q) === -1 }))
+    matches = active ? search(state.q, state.sort) : []
     shown = 0
     if (!active) return
     more()
     $('skills-empty').hidden = matches.length > 0
-    $('skills-count').textContent = matches.length.toLocaleString() + (matches.length === 1 ? ' skill' : ' skills') + (state.cat ? ' in ' + label(state.cat) : '')
+    $('skills-count').textContent = noun(matches.length) + (state.cat ? ' in ' + label(state.cat) : '')
   }
   function setCategory(cat) {
     state.cat = cat
     Array.prototype.forEach.call($('skills-cats').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.cat === cat)) })
+    closeSuggestions()
     renderSidebar()
     renderResults()
+  }
+  /* Category chips and counts follow the selected type. */
+  function renderCategories() {
+    var counts = {}
+    var total = 0
+    skills.forEach(function (s) {
+      if (state.type && s.type !== state.type) return
+      counts[s.category] = (counts[s.category] || 0) + 1
+      total++
+    })
+    if (state.cat && !counts[state.cat]) state.cat = ''
+    var cats = Object.keys(counts).sort(function (a, b) { return label(a).localeCompare(label(b)) })
+    var all = 'All ' + (state.type ? TYPES[state.type] + 's' : 'Categories')
+    $('skills-cats').textContent = ''
+    ;[''].concat(cats).forEach(function (c) {
+      var b = el('button', { type: 'button', className: 'skills-cat', textContent: c ? label(c) : all }, [el('span', { textContent: c ? counts[c] : total })])
+      b.dataset.cat = c
+      b.onclick = function () {
+        searchScroll = 0
+        setCategory(c)
+        go(null)
+        $('ws-scroll').scrollTop = 0
+      }
+      $('skills-cats').append(b)
+    })
+  }
+  function setType(type) {
+    state.type = type
+    Array.prototype.forEach.call($('ws-types').children, function (b) { b.setAttribute('aria-pressed', String(b.dataset.type === type)) })
+    $('side-title').textContent = type ? TYPES[type] + 's' : 'All'
+    searchScroll = 0
+    renderCategories()
+    setCategory(state.cat)
+    // Keep the open item only if it belongs to the chosen type.
+    if (state.skill && type && byId[state.skill].type !== type) go(null)
   }
 
   /* ------------------------------------------------------------------ routing */
@@ -312,6 +453,7 @@
     route()
   }
   function route() {
+    closeSuggestions()
     var id = null
     try { id = decodeURIComponent((location.hash.match(/^#skill=(.+)$/) || [])[1] || '') } catch (e) {}
     var skill = byId[id]
@@ -328,11 +470,14 @@
   }
 
   /* ------------------------------------------------------------------ detail */
-  function showFile(file, box) {
+  function showFile(file, box, type) {
     box.textContent = ''
+    var text = file.text
+    // The licence notice stays in the download; it only gets in the way here.
+    if (type === 'agents' && typeof text === 'string') text = text.replace(/^---\r?\n(?:#.*\r?\n)+/, '---\n')
     if (typeof file.text !== 'string') box.append(el('p', { textContent: 'Binary file. It is included in the download.' }))
-    else if (/\.(md|markdown)$/i.test(file.path)) box.innerHTML = markdown(file.text)
-    else box.append(el('pre', {}, [el('code', { textContent: file.text })]))
+    else if (/\.(md|markdown)$/i.test(file.path)) box.innerHTML = markdown(text)
+    else box.append(el('pre', {}, [el('code', { textContent: text })]))
   }
   function showContent(skill, box, button) {
     button.disabled = true
@@ -347,100 +492,141 @@
         chip.setAttribute('aria-pressed', String(n === 0))
         chip.onclick = function () {
           Array.prototype.forEach.call(files.children, function (c) { c.setAttribute('aria-pressed', String(c === chip)) })
-          showFile(f, content)
+          showFile(f, content, skill.type)
         }
         files.append(chip)
       })
-      showFile(b.files[0], content)
+      showFile(b.files[0], content, skill.type)
       box.textContent = ''
       box.append(files, content)
       button.hidden = true
     }).catch(function () {
-      box.textContent = 'The skill content could not be loaded. Try again, or use the original source.'
+      box.textContent = 'The content could not be loaded. Try again, or use the original source.'
       button.disabled = false
     })
   }
+  function installBox(item) {
+    var copy = el('button', { type: 'button', className: 'skills-btn', textContent: 'Copy' })
+    copy.onclick = function () {
+      Promise.resolve().then(function () { return navigator.clipboard.writeText(item.installCommand) })
+        .then(function () { toast('Install command copied') })
+        .catch(function () { toast('Copy failed. Select the command and copy it by hand.') })
+    }
+    return el('div', { className: 'ws-install' }, [
+      el('p', { textContent: 'Install command from the catalogue. It runs third-party code on your machine, so review the content first.' }),
+      el('div', {}, [el('code', { textContent: item.installCommand }), copy]),
+    ])
+  }
+  /* Many agent descriptions carry long worked examples: show the summary first. */
+  function description(item) {
+    var full = String(item.description || 'No description provided.').replace(/\\n/g, '\n').trim()
+    var summary = full.split(/\s*(?:Specifically:\s*)?<example>/)[0].trim()
+    if (!summary || summary === full) return el('p', { className: 'ws-desc', textContent: full })
+    return el('div', { className: 'ws-desc' }, [
+      el('p', { textContent: summary }),
+      el('details', {}, [el('summary', { textContent: 'Full description with examples' }), el('p', { textContent: full })]),
+    ])
+  }
   function showSkill(skill) {
     var view = $('view-detail')
+    var kind = TYPES[skill.type]
     view.textContent = ''
     var back = el('button', { type: 'button', className: 'skills-btn', textContent: '← Back to search' })
-    back.onclick = function () { go(null); $('skills-search').focus({ preventScroll: true }) }
-    var title = el('h1', { textContent: skill.name, tabIndex: -1 })
+    back.onclick = function () { go(null) }
+    var title = el('h1', { textContent: skill.title, tabIndex: -1 })
     var facts = el('dl', { className: 'skills-facts' })
     function fact(name, value) { if (value) facts.append(el('dt', { textContent: name }), el('dd', {}, [value])) }
     var scan = skill.securityScan
+    fact('Type', kind)
+    fact('ID', skill.id)
     fact('Author', skill.author || 'Not declared')
     fact('Licence', licenceText(skill))
     fact('Version', skill.version)
+    fact('Popularity', countText(skill))
+    fact('Keywords', (skill.keywords || []).join(', '))
     fact('Security scan', scan ? scan.severity + ' (score ' + scan.score + ', ' + scan.tool + ', ' + String(scan.scannedAt).slice(0, 10) + ')' : 'Not available')
+    fact('Repository', external(skill.repoUrl, skill.repoUrl))
     fact('Original source', external(skill.sourceUrl, skill.sourceUrl))
     fact('Catalogue page', external(skill.pageUrl, 'View on aitmpl.com'))
 
     var content = el('div', { className: 'ws-content', hidden: true })
     var read = null
     if (skill.bundle) {
-      read = el('button', { type: 'button', className: 'skills-btn', textContent: 'View Skill Content' })
+      read = el('button', { type: 'button', className: 'skills-btn', textContent: 'View ' + kind + ' Content' })
       read.onclick = function () { showContent(skill, content, read) }
     }
     view.append(back, title,
-      el('div', { className: 'skills-tags' }, [el('span', { className: 'skills-tag skills-tag--cat', textContent: label(skill.category) }), scanTag(skill)]),
-      el('p', { className: 'ws-desc', textContent: skill.description || 'No description provided.' }))
-    if (/^(high|critical)$/.test(riskClass(skill))) view.append(el('p', { className: 'skills-warn', textContent: 'The automated scan flagged this skill as ' + scan.severity + ' risk. Review every file before using it.' }))
-    if (!skill.bundle) view.append(el('p', { className: 'skills-warn', textContent: ((skill.unavailable && skill.unavailable.reason) || 'This skill is not stored here.') + ' Read and obtain it from the original source.' }))
+      el('div', { className: 'skills-tags' }, [typeTag(skill), el('span', { className: 'skills-tag skills-tag--cat', textContent: label(skill.category) }), scanTag(skill)]),
+      description(skill))
+    if (/^(high|critical)$/.test(riskClass(skill))) view.append(el('p', { className: 'skills-warn', textContent: 'The automated scan flagged this ' + kind.toLowerCase() + ' as ' + scan.severity + ' risk. Review every file before using it.' }))
+    if (!skill.bundle) view.append(el('p', { className: 'skills-warn', textContent: ((skill.unavailable && skill.unavailable.reason) || 'This item is not stored here.') + ' Read and obtain it from the original source.' }))
     view.append(el('div', { className: 'skills-actions' }, [read, downloadButton(skill), external(skill.sourceUrl, 'View Original Source', 'skills-btn')]), facts)
-    if (skill.bundle) view.append(el('p', { className: 'ws-note', textContent: 'To install, unzip into ~/.claude/skills/. A single-file download goes in its own folder there, renamed to SKILL.md.' }))
+    if (skill.installCommand) view.append(installBox(skill))
+    if (skill.bundle) view.append(el('p', { className: 'ws-note', textContent: skill.type === 'agents'
+      ? 'To install by hand, put the downloaded .md file in ~/.claude/agents/.'
+      : 'To install by hand, unzip into ~/.claude/skills/. A single-file download goes in its own folder there, renamed to SKILL.md.' }))
     view.append(content)
     title.focus({ preventScroll: true })
   }
 
   /* ------------------------------------------------------------------- start */
-  function start(data) {
-    if (!data || !Array.isArray(data.skills)) throw new Error('malformed catalogue')
-    skills = data.skills.filter(function (s) { return s && typeof s.name === 'string' && typeof s.category === 'string' })
-    skills.sort(sorters.az)
-    var counts = {}
+  function readIndex(type) {
+    return fetch(DATA + 'claude-' + type + '.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status)
+      return r.json()
+    }).then(function (data) {
+      if (!data || !Array.isArray(data[type])) throw new Error('malformed catalogue')
+      return data[type].filter(function (s) { return s && typeof s.id === 'string' && typeof s.name === 'string' && typeof s.category === 'string' })
+        .map(function (s) { s.type = type; return s })
+    }).catch(function () { return null })
+  }
+
+  function start(lists) {
+    skills = [].concat(lists[0] || [], lists[1] || [])
+    if (!skills.length) throw new Error('no catalogue')
     skills.forEach(function (s) {
       byId[s.id] = s
-      counts[s.category] = (counts[s.category] || 0) + 1
-      s.haystack = [s.name, s.name.replace(/-/g, ' '), s.description, s.category, label(s.category), s.author, s.license, (s.keywords || []).join(' ')].join(' ').toLowerCase()
+      s.title = window.displayName(s.name)
+      s.names = (s.title + ' | ' + s.name.replace(/-/g, ' ')).toLowerCase()
+      s.haystack = [s.names, s.name, s.description, s.category, label(s.category), TYPES[s.type], s.author, s.license, (s.keywords || []).join(' ')].join(' ').toLowerCase()
     })
-    var cats = Object.keys(counts).sort(function (a, b) { return label(a).localeCompare(label(b)) })
-    $('ws-sub').textContent = 'Explore ' + skills.length.toLocaleString() + ' reusable Claude Skills to find the right tools for your next task.'
+    $('ws-sub').textContent = lists[0] && lists[1]
+      ? 'Explore ' + lists[0].length.toLocaleString() + ' Claude Skills and ' + lists[1].length.toLocaleString() + ' Agents to find the right tools for your next task.'
+      : 'Only the ' + (lists[0] ? 'Skills' : 'Agents') + ' catalogue could be loaded. Refresh the page to try again.'
 
-    ;[''].concat(cats).forEach(function (c) {
-      var b = el('button', { type: 'button', className: 'skills-cat', textContent: c ? label(c) : 'All Skills' }, [el('span', { textContent: c ? counts[c] : skills.length })])
-      b.dataset.cat = c
-      b.onclick = function () {
-        searchScroll = 0
-        setCategory(c)
-        go(null)
-        $('ws-scroll').scrollTop = 0
-      }
-      $('skills-cats').append(b)
-    })
-
-    var options = [['az', 'A–Z'], ['za', 'Z–A']]
+    var options = [['az', 'Alphabetical A–Z'], ['za', 'Alphabetical Z–A']]
     if (skills.some(function (s) { return s.installs != null })) options.unshift(['popular', 'Most Popular'])
     else state.sort = 'az'
-    options.forEach(function (o) { $('skills-sort').append(el('option', { value: o[0], textContent: o[1] })) })
+    options.forEach(function (o) { $('side-sort').append(el('option', { value: o[0], textContent: o[1] })) })
+    $('side-sort').onchange = function (e) {
+      state.sort = e.target.value
+      renderSidebar()
+      if (!state.skill) $('side-list').scrollTop = 0
+      renderResults()
+    }
+    $('ws-types').onclick = function (e) {
+      var b = e.target.closest('button')
+      if (b) setType(b.dataset.type)
+    }
 
-    var timer
-    $('skills-search').oninput = function (e) {
+    var box = $('skills-search')
+    box.oninput = function () {
+      openSuggestions()
       clearTimeout(timer)
-      timer = setTimeout(function () { state.q = e.target.value; renderResults() }, 120)
+      timer = setTimeout(flush, 120)
     }
-    $('skills-search').onkeydown = function (e) {
-      var first = $('results-list').querySelector('button')
-      if (e.key === 'ArrowDown' && first) { e.preventDefault(); first.focus() }
-    }
+    box.onfocus = box.onclick = openSuggestions
+    box.onkeydown = searchKeys
+    // Keep focus in the field while the panel is used.
+    $('suggest').onmousedown = function (e) { e.preventDefault() }
+    document.addEventListener('pointerdown', function (e) { if (!$('searchwrap').contains(e.target)) closeSuggestions() })
+    box.onblur = function () { closeSuggestions() }
     $('results-list').onkeydown = function (e) { arrows($('results-list'), e) }
-    $('skills-sort').onchange = function (e) { state.sort = e.target.value; renderResults() }
     $('skills-more').onclick = more
     $('skills-reset').onclick = function () {
       state.q = $('skills-search').value = ''
       state.side = $('side-filter').value = ''
       setCategory('')
-      $('skills-search').focus()
     }
 
     $('side-filter').oninput = function (e) { state.side = e.target.value; renderSidebar() }
@@ -474,15 +660,13 @@
     })
     window.addEventListener('popstate', route)
 
+    renderCategories()
     setCategory('')
     route()
   }
 
   setSidebar(!mobile.matches)
-  fetch(DATA + 'claude-skills.json', { cache: 'no-cache' }).then(function (r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status)
-    return r.json()
-  }).then(start).catch(function () {
-    $('ws-sub').textContent = 'The skills catalogue could not be loaded. Please refresh the page or try again later.'
+  Promise.all([readIndex('skills'), readIndex('agents')]).then(start).catch(function () {
+    $('ws-sub').textContent = 'The catalogue could not be loaded. Please refresh the page or try again later.'
   })
 })()

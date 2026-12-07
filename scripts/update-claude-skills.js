@@ -1,17 +1,18 @@
 #!/usr/bin/env node
-/* Refresh the Claude Skills Library data used by /library/prompt-engineering.html.
+/* Refresh the Claude Skills and Agents data used by /library/prompt-engineering.html.
  *
- *   node scripts/update-claude-skills.js            refresh
+ *   node scripts/update-claude-skills.js            refresh both catalogues
+ *   node scripts/update-claude-skills.js --only=agents   (or --only=skills)
  *   node scripts/update-claude-skills.js --force    also accept a much smaller catalogue
  *
  * Needs Node 18+ and git. No npm dependencies, no keys. Commit the result.
  *
  * Source: the documented public catalogue API (https://www.aitmpl.com/developers/catalog-api)
  * and the git repositories it names. Writes:
- *   library/data/claude-skills.json            index the page loads
- *   library/data/skills/<category>/<name>.json one bundle per redistributable skill
+ *   library/data/claude-skills.json, claude-agents.json     indexes the page loads
+ *   library/data/{skills,agents}/<category>/<name>.json     one bundle per redistributable item
  *
- * Skill files are stored inside JSON bundles on purpose: nothing from upstream is
+ * Component files are stored inside JSON bundles on purpose: nothing from upstream is
  * ever served from our domain as a runnable .html/.svg/.js file.
  */
 'use strict'
@@ -21,12 +22,12 @@ const os = require('os')
 const path = require('path')
 const { execFileSync } = require('child_process')
 
-const API = 'https://www.aitmpl.com/api/v1/catalog/skills.json'
+const API = 'https://www.aitmpl.com/api/v1/catalog/'
 const MAIN_REPO = 'davila7/claude-code-templates'
-const SKILLS_DIR = 'cli-tool/components/skills'
+const COMPONENTS = 'cli-tool/components'
+const TYPES = ['skills', 'agents']
 const DATA = path.join(__dirname, '..', 'library', 'data')
-const INDEX = path.join(DATA, 'claude-skills.json')
-const BUNDLES = path.join(DATA, 'skills')
+const indexFile = (type) => path.join(DATA, `claude-${type}.json`)
 const BUNDLE_FORMAT = 1 // bump to force every bundle to be rebuilt
 // Skills in the main repository that declare no licence of their own are
 // redistributed under that repository's MIT licence. Set false to link only.
@@ -135,32 +136,41 @@ const readJson = (file) => {
   }
 }
 
-async function main() {
-  const res = await fetch(API, { signal: AbortSignal.timeout(60000) })
-  if (!res.ok) throw new Error(`catalogue request failed: HTTP ${res.status}`)
+async function fetchCatalog(type) {
+  const res = await fetch(`${API}${type}.json`, { signal: AbortSignal.timeout(60000) })
+  if (!res.ok) throw new Error(`${type} catalogue request failed: HTTP ${res.status}`)
   const catalog = await res.json()
   if (!/^1\./.test(catalog.schemaVersion) || !Array.isArray(catalog.components) || !catalog.components.length)
-    throw new Error('unexpected catalogue shape; nothing was changed')
+    throw new Error(`unexpected ${type} catalogue shape; nothing was changed`)
+  const before = readJson(indexFile(type))?.[type]?.length || 0
+  if (catalog.components.length < before * 0.8 && !process.argv.includes('--force'))
+    throw new Error(`${type} catalogue shrank from ${before} to ${catalog.components.length}; use --force if expected`)
+  return catalog
+}
 
-  const previous = readJson(INDEX)
-  const before = new Map((previous?.skills || []).map((s) => [s.id, s]))
-  if (before.size && catalog.components.length < before.size * 0.8 && !process.argv.includes('--force'))
-    throw new Error(`catalogue shrank from ${before.size} to ${catalog.components.length}; use --force if expected`)
+/* An agent is a single Markdown file. Its MIT notice travels inside the
+ * frontmatter as comments, so a copy keeps it without changing the prompt. */
+function withNotice(file, licence) {
+  const text = file.data.toString('utf8')
+  const lines = licence.trim().split('\n')
+  const data = /^---\r?\n/.test(text)
+    ? text.replace(/^---\r?\n/, (open) => open + lines.map((l) => `# ${l}`.trimEnd()).join('\n') + '\n')
+    : `${text}\n<!--\n${lines.join('\n')}\n-->\n`
+  return { ...file, data: Buffer.from(data) }
+}
 
-  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-skills-'))
-  const staging = BUNDLES + '.new'
+function refresh(type, catalog, repo, repoLicence, tmp) {
+  const isSkill = type === 'skills'
+  const index = indexFile(type)
+  const bundles = path.join(DATA, type)
+  const before = new Map((readJson(index)?.[type] || []).map((s) => [s.id, s]))
+  const staging = bundles + '.new'
   fs.rmSync(staging, { recursive: true, force: true })
   fs.mkdirSync(staging, { recursive: true })
 
   try {
-    console.log('Cloning the skill sources…')
-    const repo = path.join(tmp, 'main')
-    git(tmp, ['clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', `https://github.com/${MAIN_REPO}.git`, repo])
-    git(repo, ['sparse-checkout', 'set', SKILLS_DIR])
-    const repoLicence = fs.readFileSync(path.join(repo, 'LICENSE'), 'utf8')
     fs.writeFileSync(path.join(staging, 'LICENSE-claude-code-templates.txt'), repoLicence)
-
-    const skills = []
+    const items = []
     const seen = new Set()
     const failures = []
     let added = 0
@@ -168,13 +178,12 @@ async function main() {
 
     for (const c of catalog.components) {
       const parts = String(c.path || '').split('/')
-      if (c.type !== 'skills' || !c.id || !c.name || parts.length < 2 || !parts.every((p) => SEGMENT.test(p))) {
+      if (c.type !== type || !c.id || !c.name || parts.length < 2 || !parts.every((p) => SEGMENT.test(p))) {
         failures.push({ id: c.id || '(no id)', error: 'invalid record, skipped' })
         continue
       }
       if (seen.has(c.id)) continue
       seen.add(c.id)
-
       const old = before.get(c.id)
       if (!old) added++
       else if (old.contentHash !== c.contentHash) updated++
@@ -191,6 +200,10 @@ async function main() {
         version: c.version || null,
         keywords: c.keywords || [],
         installs: Number.isFinite(c.downloads) ? c.downloads : null,
+        repoUrl: c.repo || null,
+        contentUrl: c.urls?.content || null,
+        installCommand: c.install?.command || null,
+        installArgs: c.install?.args || null,
         sourceUrl: c.source?.repo
           ? `https://github.com/${c.source.repo}/tree/${c.source.commit}/${c.source.path || ''}`
           : c.urls?.source || null,
@@ -203,27 +216,34 @@ async function main() {
       }
 
       try {
-        const rel = `${c.path}.json`
+        const rel = `${c.path.replace(/\.md$/, '')}.json`
         const target = path.join(staging, rel)
-        const existing = old && old.contentHash === c.contentHash ? readJson(path.join(BUNDLES, rel)) : null
+        const existing = old && old.contentHash === c.contentHash ? readJson(path.join(bundles, rel)) : null
         let bundle = existing && existing.format === BUNDLE_FORMAT ? existing : null
         if (!bundle) {
           let files
-          if (c.source?.repo) files = readExternal(c.source, ['SKILL.md', ...(c.files || [])], tmp)
+          if (!isSkill) {
+            if (c.source?.repo || c.files?.length) throw new Error('agent layout not supported yet')
+            const file = path.join(repo, COMPONENTS, type, ...parts)
+            if (!fs.existsSync(file) || !fs.lstatSync(file).isFile()) throw new Error('file missing from the source repository')
+            if (fs.statSync(file).size > MAX_FILE) throw new Error('file is too large')
+            files = [{ path: parts[parts.length - 1], data: fs.readFileSync(file) }]
+          } else if (c.source?.repo) files = readExternal(c.source, ['SKILL.md', ...(c.files || [])], tmp)
           else {
-            const dir = path.join(repo, SKILLS_DIR, ...parts)
+            const dir = path.join(repo, COMPONENTS, type, ...parts)
             if (!fs.existsSync(dir)) throw new Error('folder missing from the source repository')
             files = readLocal(dir)
           }
-          if (!files.some((f) => f.path === 'SKILL.md')) throw new Error('no SKILL.md')
-          if (files.reduce((n, f) => n + f.data.length, 0) > MAX_SKILL) throw new Error('skill is too large')
+          if (isSkill && !files.some((f) => f.path === 'SKILL.md')) throw new Error('no SKILL.md')
+          if (files.reduce((n, f) => n + f.data.length, 0) > MAX_SKILL) throw new Error('component is too large')
           const decision = licenceDecision(c, files, !!c.source?.repo)
           bundle = { format: BUNDLE_FORMAT, id: c.id, decision }
           if (decision.ok) {
             files.sort((a, b) => (a.path === 'SKILL.md' ? -1 : b.path === 'SKILL.md' ? 1 : a.path.localeCompare(b.path)))
+            if (!isSkill && decision.basis === 'repository') files = files.map((f) => withNotice(f, repoLicence))
             bundle.files = files.map(encode)
             // MIT requires the notice to travel with copies.
-            if (decision.basis === 'repository')
+            if (isSkill && decision.basis === 'repository')
               bundle.files.push({ path: 'LICENSE.claude-code-templates.txt', size: Buffer.byteLength(repoLicence), text: repoLicence })
           }
         }
@@ -233,7 +253,7 @@ async function main() {
           fs.mkdirSync(path.dirname(target), { recursive: true })
           fs.writeFileSync(target, JSON.stringify(bundle))
           entry.licenseBasis = d.basis
-          entry.bundle = `skills/${rel}`
+          entry.bundle = `${type}/${rel}`
           entry.fileCount = bundle.files.length
         } else {
           entry.unavailable = { type: 'licence', reason: d.reason }
@@ -243,31 +263,50 @@ async function main() {
         entry.unavailable = { type: 'error', reason: 'The files could not be imported.' }
         failures.push({ id: c.id, error: message })
       }
-      skills.push(entry)
+      items.push(entry)
     }
 
-    const index = {
-      source: API,
+    const output = {
+      source: `${API}${type}.json`,
       repository: `https://github.com/${MAIN_REPO}`,
       catalogGeneratedAt: catalog.generatedAt,
       refreshedAt: new Date().toISOString(),
-      skills,
+      [type]: items,
     }
-    fs.rmSync(BUNDLES, { recursive: true, force: true })
-    fs.renameSync(staging, BUNDLES)
-    fs.writeFileSync(INDEX + '.new', JSON.stringify(index, null, 1))
-    fs.renameSync(INDEX + '.new', INDEX)
+    fs.rmSync(bundles, { recursive: true, force: true })
+    fs.renameSync(staging, bundles)
+    fs.writeFileSync(index + '.new', JSON.stringify(output, null, 1))
+    fs.renameSync(index + '.new', index)
 
-    const restricted = skills.filter((s) => s.unavailable?.type === 'licence')
-    console.log(`Catalogue: ${skills.length} skills (${added} new, ${updated} updated, ${[...before.keys()].filter((id) => !seen.has(id)).length} removed)`)
-    console.log(`Stored locally: ${skills.filter((s) => s.bundle).length}`)
+    const restricted = items.filter((s) => s.unavailable?.type === 'licence')
+    console.log(`\n${type}: ${items.length} (${added} new, ${updated} updated, ${[...before.keys()].filter((id) => !seen.has(id)).length} removed)`)
+    console.log(`Stored locally: ${items.filter((s) => s.bundle).length}`)
     console.log(`Link only (licence): ${restricted.length}`)
     restricted.forEach((s) => console.log(`  - ${s.id}: ${s.license || 'no licence'}`))
     console.log(`Failed: ${failures.length}`)
     failures.forEach((f) => console.log(`  - ${f.id}: ${f.error}`))
   } finally {
-    fs.rmSync(tmp, { recursive: true, force: true })
     fs.rmSync(staging, { recursive: true, force: true })
+  }
+}
+
+async function main() {
+  const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7)
+  if (only && !TYPES.includes(only)) throw new Error(`--only must be one of: ${TYPES.join(', ')}`)
+  const types = only ? [only] : TYPES
+  const catalogs = []
+  for (const type of types) catalogs.push(await fetchCatalog(type))
+
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-catalog-'))
+  try {
+    console.log('Cloning the component sources…')
+    const repo = path.join(tmp, 'main')
+    git(tmp, ['clone', '-q', '--depth', '1', '--filter=blob:none', '--sparse', `https://github.com/${MAIN_REPO}.git`, repo])
+    git(repo, ['sparse-checkout', 'set', ...types.map((t) => `${COMPONENTS}/${t}`)])
+    const repoLicence = fs.readFileSync(path.join(repo, 'LICENSE'), 'utf8')
+    types.forEach((type, i) => refresh(type, catalogs[i], repo, repoLicence, tmp))
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true })
   }
 }
 
