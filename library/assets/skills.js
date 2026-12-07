@@ -1,4 +1,4 @@
-/* X Spark Library — Claude Skills and Agents (prompt-engineering.html).
+/* X Spark Library — AI Coding Skills and Agents (prompt-engineering.html).
    Reads /library/data/claude-skills.json and claude-agents.json (built by
    scripts/update-claude-skills.js). Display names come from names.js.
    Component content is untrusted: it only reaches the DOM through textContent or
@@ -563,8 +563,8 @@
     view.append(el('div', { className: 'skills-actions' }, [read, downloadButton(skill), external(skill.sourceUrl, 'View Original Source', 'skills-btn')]), facts)
     if (skill.installCommand) view.append(installBox(skill))
     if (skill.bundle) view.append(el('p', { className: 'ws-note', textContent: skill.type === 'agents'
-      ? 'To install by hand, put the downloaded .md file in ~/.claude/agents/.'
-      : 'To install by hand, unzip into ~/.claude/skills/. A single-file download goes in its own folder there, renamed to SKILL.md.' }))
+      ? 'To install by hand, put the downloaded .md file in your coding tool’s agents folder (Claude Code: ~/.claude/agents/).'
+      : 'To install by hand, unzip into your coding tool’s skills folder (Claude Code: ~/.claude/skills/). A single-file download goes in its own folder there, renamed to SKILL.md.' }))
     view.append(content)
     title.focus({ preventScroll: true })
   }
@@ -591,7 +591,7 @@
       s.haystack = [s.names, s.name, s.description, s.category, label(s.category), TYPES[s.type], s.author, s.license, (s.keywords || []).join(' ')].join(' ').toLowerCase()
     })
     $('ws-sub').textContent = lists[0] && lists[1]
-      ? 'Explore ' + lists[0].length.toLocaleString() + ' Claude Skills and ' + lists[1].length.toLocaleString() + ' Agents to find the right tools for your next task.'
+      ? 'Explore ' + lists[0].length.toLocaleString() + ' AI Coding Skills and ' + lists[1].length.toLocaleString() + ' Agents to find the right tools for your next task.'
       : 'Only the ' + (lists[0] ? 'Skills' : 'Agents') + ' catalogue could be loaded. Refresh the page to try again.'
 
     var options = [['az', 'Alphabetical A–Z'], ['za', 'Alphabetical Z–A']]
