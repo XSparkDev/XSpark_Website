@@ -1,0 +1,1374 @@
+{
+  "meta": {
+    "title": "Web Application Prompt Repository",
+    "subtitle": "Reusable Development Prompts for Web Applications",
+    "sourceFile": "Prompt_Repopdf.pdf",
+    "sourceNote": "Brief named library/source/Prompt_Repo.pdf; that path did not exist. Extracted from Prompt_Repopdf.pdf at the project root (34 pages; content on pages 4-34, pages 1-3 are cover/branding). Prompt text copied exactly, including British spelling.",
+    "claimedCounts": {
+      "categories": 22,
+      "prompts": 110
+    },
+    "actualCounts": {
+      "categories": 22,
+      "prompts": 108
+    },
+    "countNote": "PDF header claims 22 categories / 110 prompts, but the file contains 22 categories / 108 prompts: categories 11 and 12 have 4 prompts each (11.1-11.4, 12.1-12.4) instead of 5. Not padded."
+  },
+  "guide": {
+    "title": "WEB APPLICATION PROMPT REPOSITORY",
+    "subtitle": "Reusable Development Prompts for Web Applications",
+    "purpose": "To establish a central library of reusable prompts that supports the planning, design, development, testing, deployment and maintenance of web applications.",
+    "audience": "Software Developers, Full-Stack Developers, UI/UX Designers, Technical Leads, Business Analysts and Project Managers.",
+    "repositoryStructure": "22 categories | 110 prompts",
+    "howToAddNewPrompts": null,
+    "areasToConsiderAdding": null,
+    "maintenancePrinciple": null,
+    "notFoundInSource": [
+      "How to add new prompts to the repository",
+      "Areas to consider adding",
+      "Maintenance principle"
+    ],
+    "note": "The supplied PDF contains front matter (Purpose / Audience / Repository structure on page 4) but no sections with the three headings above, so they are recorded as null rather than invented. Supply the missing pages/text if they should be shown."
+  },
+  "categories": [
+    {
+      "id": "01",
+      "slug": "project-discovery-and-initial-planning",
+      "title": "Project Discovery and Initial Planning",
+      "sourceTitle": "PROJECT DISCOVERY AND INITIAL PLANNING",
+      "intro": "This category covers the initial stages of a project. It helps teams understand what they are building, why it is needed, who will use it and what the expected outcome should be.",
+      "prompts": [
+        {
+          "id": "1.1",
+          "title": "Project Idea Analysis",
+          "prompt": "Act as a senior business analyst and software architect. Analyse the following project idea: [PROJECT IDEA].\n\nExplain the problem being solved, the proposed solution, target audience, business objectives, core features, expected benefits, assumptions, risks and technical considerations. Identify anything unclear or missing before development begins.",
+          "useWhen": "Starting a new project or evaluating an application idea.",
+          "categoryId": "01",
+          "placeholders": [
+            "[PROJECT IDEA]"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Project Feasibility Assessment",
+          "prompt": "Act as a senior technical consultant. Evaluate the feasibility of developing [PROJECT NAME], using [PROPOSED TECHNOLOGY STACK] within [BUDGET/TIMEFRAME].\n\nAssess technical feasibility, cost considerations, resource requirements, development complexity, dependencies, operational requirements and potential risks. Recommend whether the project should proceed, be adjusted or be reconsidered.",
+          "useWhen": "Determining whether a proposed application is realistic.",
+          "categoryId": "01",
+          "placeholders": [
+            "[PROJECT NAME]",
+            "[PROPOSED TECHNOLOGY STACK]",
+            "[BUDGET/TIMEFRAME]"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Project Scope Definition",
+          "prompt": "Act as a senior project manager. Define the project scope for [PROJECT NAME].\n\nSeparate the requirements into in-scope features, out-of-scope features, future enhancements and dependencies. Identify deliverables, constraints, assumptions and acceptance criteria. Clearly explain what the development team is responsible for delivering.",
+          "useWhen": "Establishing project boundaries before development.",
+          "categoryId": "01",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Competitor and Existing Solution Analysis",
+          "prompt": "Analyse the following applications or competitors: [COMPETITOR WEBSITES/APPLICATIONS].\n\nCompare their functionality, user experience, navigation, pricing (where available), strengths, weaknesses and technical features. Identify opportunities for [PROJECT NAME] to improve on existing solutions.\n\nPresent the findings in a comparison table and provide actionable recommendations.",
+          "useWhen": "Researching existing solutions before designing an application.",
+          "categoryId": "01",
+          "placeholders": [
+            "[COMPETITOR WEBSITES/APPLICATIONS]",
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "1.5",
+          "title": "Project Development Roadmap",
+          "prompt": "Act as a senior technical project manager. Create a development roadmap for [PROJECT NAME], using [TECHNOLOGY STACK].\n\nBreak the project into phases, milestones, tasks, dependencies and deliverables. Include estimated durations, responsible roles, risks and approval points. Distinguish between MVP functionality and later releases.",
+          "useWhen": "Creating a structured implementation plan.",
+          "categoryId": "01",
+          "placeholders": [
+            "[PROJECT NAME]",
+            "[TECHNOLOGY STACK]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "02",
+      "slug": "requirements-analysis-and-documentation",
+      "title": "Requirements Analysis and Documentation",
+      "sourceTitle": "REQUIREMENTS ANALYSIS AND DOCUMENTATION",
+      "intro": "This category ensures that the development team understands exactly what the application must do.",
+      "prompts": [
+        {
+          "id": "2.1",
+          "title": "Software Requirements Specification (SRS)",
+          "prompt": "Act as a senior business analyst. Create a comprehensive Software Requirements Specification for [PROJECT NAME].\n\nInclude the project overview, objectives, stakeholders, user roles, functional requirements, non-functional requirements, business rules, system constraints, dependencies, assumptions and acceptance criteria. Use uniquely numbered requirements and make each requirement testable.",
+          "useWhen": "Preparing formal software requirements documentation.",
+          "categoryId": "02",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Functional Requirements Identification",
+          "prompt": "Analyse the following project description: [PROJECT DESCRIPTION].\n\nIdentify all functional requirements. Group them by module and explain what each feature must do, who can use it, its inputs, expected outputs, business rules and possible error scenarios.\n\nPresent the results in a structured requirements table.",
+          "useWhen": "Converting a project idea into implementable features.",
+          "categoryId": "02",
+          "placeholders": [
+            "[PROJECT DESCRIPTION]"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Non-Functional Requirements Definition",
+          "prompt": "Act as a software architect. Define the non-functional requirements for [PROJECT NAME].\n\nCover performance, scalability, availability, reliability, accessibility, usability, security, maintainability, compatibility and data protection. Provide measurable targets where possible and explain how each requirement can be verified.",
+          "useWhen": "Defining the quality standards of an application.",
+          "categoryId": "02",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "User Stories and Acceptance Criteria",
+          "prompt": "Convert the following requirements into properly structured user stories: [REQUIREMENTS].\n\nUse the format: As a [USER ROLE], I want [ACTION], so that [BENEFIT].\n\nFor every story, provide acceptance criteria in Given/When/Then format, priority, dependencies and relevant edge cases.",
+          "useWhen": "Preparing development tasks for Agile teams.",
+          "categoryId": "02",
+          "placeholders": [
+            "[REQUIREMENTS]",
+            "[USER ROLE]",
+            "[ACTION]",
+            "[BENEFIT]"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Requirements Gap Analysis",
+          "prompt": "Review the following project requirements: [REQUIREMENTS/DOCUMENT].\n\nIdentify missing requirements, contradictions, unclear descriptions, duplicated functionality, missing user permissions and overlooked business rules. Explain the impact of each gap and recommend specific corrections.\n\nDo not assume missing requirements are approved.",
+          "useWhen": "Reviewing a PRD or SRS before development.",
+          "categoryId": "02",
+          "placeholders": [
+            "[REQUIREMENTS/DOCUMENT]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "03",
+      "slug": "system-architecture-and-technical-design",
+      "title": "System Architecture and Technical Design",
+      "sourceTitle": "SYSTEM ARCHITECTURE AND TECHNICAL DESIGN",
+      "intro": "This category focuses on how the application should be structured internally and how its components communicate.",
+      "prompts": [
+        {
+          "id": "3.1",
+          "title": "System Architecture Design",
+          "prompt": "Act as a senior software architect. Design the system architecture for [PROJECT NAME], using [TECHNOLOGY STACK].\n\nDescribe the frontend, backend, database, authentication, APIs, integrations, hosting and external services. Explain how the components communicate, where data is stored and how requests flow through the system.\n\nProvide an architecture diagram using Mermaid and explain the responsibilities of each component.",
+          "useWhen": "Establishing the technical structure of a new application.",
+          "categoryId": "03",
+          "placeholders": [
+            "[PROJECT NAME]",
+            "[TECHNOLOGY STACK]"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Frontend and Backend Architecture",
+          "prompt": "Design a frontend and backend architecture for [APPLICATION TYPE] using [FRONTEND STACK] and [BACKEND STACK].\n\nDefine the project structure, major modules, responsibilities, communication methods, state management approach, API boundaries and error-handling strategy. Explain how the architecture supports future expansion.",
+          "useWhen": "Deciding how to organise frontend and backend development.",
+          "categoryId": "03",
+          "placeholders": [
+            "[APPLICATION TYPE]",
+            "[FRONTEND STACK]",
+            "[BACKEND STACK]"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Technology Stack Evaluation",
+          "prompt": "Act as a senior full-stack developer. Evaluate the following technology stack for [PROJECT NAME]: [CURRENT STACK OR PROPOSED OPTIONS].\n\nCompare the available technologies based on performance, scalability, development speed, maintenance, security, community support, hosting requirements and cost. Recommend the most appropriate combination and explain the trade-offs.",
+          "useWhen": "Selecting or reviewing technologies for a project.",
+          "categoryId": "03",
+          "placeholders": [
+            "[PROJECT NAME]",
+            "[CURRENT STACK OR PROPOSED OPTIONS]"
+          ]
+        },
+        {
+          "id": "3.4",
+          "title": "Application Module Design",
+          "prompt": "Break [PROJECT NAME] into logical software modules.\n\nFor each module, identify its responsibilities, features, required data, user permissions, APIs, dependencies and relationships with other modules. Identify modules that should remain independent and those that require integration.\n\nPresent the results as a module breakdown and dependency diagram.",
+          "useWhen": "Planning a modular application structure.",
+          "categoryId": "03",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "3.5",
+          "title": "Architecture Review",
+          "prompt": "Act as a principal software architect. Review the existing architecture of [APPLICATION NAME].\n\nAnalyse the provided architecture, code structure and technology choices. Identify tight coupling, duplicated responsibilities, scalability limitations, architectural risks and unnecessary complexity. Recommend improvements while preserving existing functionality.\n\nDo not implement changes unless explicitly requested.",
+          "useWhen": "Reviewing an existing application or preparing for a major update.",
+          "categoryId": "03",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "04",
+      "slug": "ui-ux-design-and-user-experience",
+      "title": "UI/UX Design and User Experience",
+      "sourceTitle": "UI/UX DESIGN AND USER EXPERIENCE",
+      "intro": "This category covers the visual design and usability of the application.",
+      "prompts": [
+        {
+          "id": "4.1",
+          "title": "UI/UX Design Strategy",
+          "prompt": "Act as a senior UI/UX designer. Develop a UI/UX strategy for [APPLICATION TYPE] targeting [TARGET AUDIENCE].\n\nDefine the design direction, visual hierarchy, navigation approach, interaction patterns, accessibility considerations, layout principles and responsive behaviour. Explain how the design supports the application's main objectives.",
+          "useWhen": "Establishing the overall design direction.",
+          "categoryId": "04",
+          "placeholders": [
+            "[APPLICATION TYPE]",
+            "[TARGET AUDIENCE]"
+          ]
+        },
+        {
+          "id": "4.2",
+          "title": "User Journey Mapping",
+          "prompt": "Create detailed user journeys for [USER ROLES] using [APPLICATION NAME].\n\nMap each user's journey from their entry point to task completion. Include actions, screens, decisions, system responses, possible errors and alternative paths. Identify friction points and recommend improvements.",
+          "useWhen": "Understanding how users navigate an application.",
+          "categoryId": "04",
+          "placeholders": [
+            "[USER ROLES]",
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "4.3",
+          "title": "Wireframe Planning",
+          "prompt": "Create a detailed wireframe specification for [PAGE/MODULE].\n\nIdentify the page layout, sections, navigation elements, buttons, forms, content areas, information hierarchy and user interactions. Explain the purpose of each component and how users move between related screens.\n\nDo not introduce functionality outside the stated requirements.",
+          "useWhen": "Preparing page layouts before visual design.",
+          "categoryId": "04",
+          "placeholders": [
+            "[PAGE/MODULE]"
+          ]
+        },
+        {
+          "id": "4.4",
+          "title": "Dashboard Design",
+          "prompt": "Design a professional dashboard for [APPLICATION TYPE] used by [USER ROLE].\n\nIdentify relevant KPIs, summary cards, charts, tables, filters, notifications, quick actions and navigation elements. Explain the purpose of each component, its data source and how it changes according to user permissions.",
+          "useWhen": "Designing administrative or user dashboards.",
+          "categoryId": "04",
+          "placeholders": [
+            "[APPLICATION TYPE]",
+            "[USER ROLE]"
+          ]
+        },
+        {
+          "id": "4.5",
+          "title": "UX Audit",
+          "prompt": "Act as an experienced UX specialist. Audit the existing application at [APPLICATION URL] or review the supplied screenshots.\n\nEvaluate navigation, consistency, readability, visual hierarchy, interaction feedback, form usability, accessibility and responsive behaviour. Identify problems by severity and recommend practical improvements.",
+          "useWhen": "Evaluating an existing application's usability.",
+          "categoryId": "04",
+          "placeholders": [
+            "[APPLICATION URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "05",
+      "slug": "design-system-and-reusable-components",
+      "title": "Design System and Reusable Components",
+      "sourceTitle": "DESIGN SYSTEM AND REUSABLE COMPONENTS",
+      "intro": "This category ensures consistent styling and reusable UI elements across the application.",
+      "prompts": [
+        {
+          "id": "5.1",
+          "title": "Design System Creation",
+          "prompt": "Create a reusable design system for [APPLICATION NAME].\n\nDefine colour palettes, typography, font sizes, spacing, border radii, shadows, iconography, breakpoints and component styling rules. Include light/dark mode requirements if applicable.\n\nPresent the system as a structured design specification.",
+          "useWhen": "Establishing consistent visual standards.",
+          "categoryId": "05",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "5.2",
+          "title": "Reusable Component Library",
+          "prompt": "Analyse the UI requirements of [APPLICATION NAME] and identify reusable components.\n\nInclude buttons, inputs, dropdowns, modals, tables, cards, navigation, alerts, badges, tooltips and other relevant components. Define their variants, properties, states, behaviour and accessibility requirements.",
+          "useWhen": "Building a shared component library.",
+          "categoryId": "05",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "5.3",
+          "title": "UI Consistency Audit",
+          "prompt": "Review the existing application for design inconsistencies.\n\nCompare typography, colours, spacing, button styles, icons, borders, component sizes and layout patterns across [PAGES/COMPONENTS]. Identify duplicated or inconsistent styles and recommend a unified approach.\n\nPreserve the existing design direction unless a change is requested.",
+          "useWhen": "Standardising an application that has been developed over time.",
+          "categoryId": "05",
+          "placeholders": [
+            "[PAGES/COMPONENTS]"
+          ]
+        },
+        {
+          "id": "5.4",
+          "title": "Responsive Design Specification",
+          "prompt": "Define responsive design behaviour for [APPLICATION NAME].\n\nSpecify how each major layout and component should behave on mobile, tablet, laptop and desktop. Include navigation transformations, grid changes, table behaviour, image scaling, typography adjustments and touch interactions.",
+          "useWhen": "Preparing a consistent experience across screen sizes.",
+          "categoryId": "05",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "5.5",
+          "title": "Accessibility Implementation",
+          "prompt": "Act as a web accessibility specialist. Review [PAGE/COMPONENT] against WCAG 2.2 AA principles.\n\nEvaluate keyboard navigation, screen reader compatibility, semantic HTML, colour contrast, focus indicators, form labels, alternative text and interactive controls. Provide specific fixes and explain how to test them.",
+          "useWhen": "Improving application accessibility.",
+          "categoryId": "05",
+          "placeholders": [
+            "[PAGE/COMPONENT]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "06",
+      "slug": "frontend-development",
+      "title": "Frontend Development",
+      "sourceTitle": "FRONTEND DEVELOPMENT",
+      "intro": "This category covers the implementation of the application's user-facing functionality.",
+      "prompts": [
+        {
+          "id": "6.1",
+          "title": "Frontend Project Setup",
+          "prompt": "Set up a frontend project for [APPLICATION TYPE] using [FRAMEWORK] and [LANGUAGE].\n\nRecommend the folder structure, routing, component organisation, styling approach, state management, environment configuration, linting and build setup. Explain the purpose of each major directory and configuration file.",
+          "useWhen": "Starting a new frontend project.",
+          "categoryId": "06",
+          "placeholders": [
+            "[APPLICATION TYPE]",
+            "[FRAMEWORK]",
+            "[LANGUAGE]"
+          ]
+        },
+        {
+          "id": "6.2",
+          "title": "Page Development",
+          "prompt": "Develop the [PAGE NAME] page using [FRAMEWORK] and [DESIGN REQUIREMENTS].\n\nImplement the specified layout, reusable components, navigation, interactions, loading states, error states and responsive behaviour. Connect the page to [API/DATA SOURCE] where applicable.\n\nPreserve existing application conventions and do not modify unrelated pages or functionality.",
+          "useWhen": "Developing a specific application page.",
+          "categoryId": "06",
+          "placeholders": [
+            "[PAGE NAME]",
+            "[FRAMEWORK]",
+            "[DESIGN REQUIREMENTS]",
+            "[API/DATA SOURCE]"
+          ]
+        },
+        {
+          "id": "6.3",
+          "title": "Form Development and Validation",
+          "prompt": "Build a reusable form for [FORM PURPOSE] using [TECHNOLOGY STACK].\n\nInclude all required fields, input types, validation rules, error messages, submission handling, loading states and success feedback. Cover client-side and server-side validation, including invalid, missing and duplicate values.",
+          "useWhen": "Developing registration, enquiry, application or data-entry forms.",
+          "categoryId": "06",
+          "placeholders": [
+            "[FORM PURPOSE]",
+            "[TECHNOLOGY STACK]"
+          ]
+        },
+        {
+          "id": "6.4",
+          "title": "Frontend State Management",
+          "prompt": "Design and implement state management for [APPLICATION MODULE] using [STATE MANAGEMENT TECHNOLOGY].\n\nIdentify global and local state, data ownership, update operations, loading states, caching requirements and error handling. Explain how components should access and update state without unnecessary duplication.",
+          "useWhen": "Managing shared application data and complex UI interactions.",
+          "categoryId": "06",
+          "placeholders": [
+            "[APPLICATION MODULE]",
+            "[STATE MANAGEMENT TECHNOLOGY]"
+          ]
+        },
+        {
+          "id": "6.5",
+          "title": "Frontend Code Review",
+          "prompt": "Act as a senior frontend developer. Review the supplied frontend code: [CODE].\n\nEvaluate component structure, readability, reusability, accessibility, performance, state management, error handling and maintainability. Identify specific problems and provide improved code where necessary.\n\nDo not change existing behaviour unless the correction requires it.",
+          "useWhen": "Reviewing frontend code before merging or releasing changes.",
+          "categoryId": "06",
+          "placeholders": [
+            "[CODE]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "07",
+      "slug": "backend-development-and-api-engineering",
+      "title": "Backend Development and API Engineering",
+      "sourceTitle": "BACKEND DEVELOPMENT AND API ENGINEERING",
+      "intro": "This category focuses on server-side functionality, business logic and communication between application components.",
+      "prompts": [
+        {
+          "id": "7.1",
+          "title": "Backend Project Setup",
+          "prompt": "Design a backend project using [BACKEND FRAMEWORK] for [APPLICATION NAME].\n\nDefine the folder structure, routes, controllers, services, middleware, validation, error handling, environment variables and database connection. Explain the responsibility of each layer and establish coding conventions.",
+          "useWhen": "Starting a new backend application.",
+          "categoryId": "07",
+          "placeholders": [
+            "[BACKEND FRAMEWORK]",
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "7.2",
+          "title": "REST API Design",
+          "prompt": "Design RESTful APIs for [APPLICATION MODULE].\n\nFor every endpoint, provide the HTTP method, URL, purpose, required authentication, permissions, request parameters, request body, successful response, error responses and status codes.\n\nInclude pagination, filtering, sorting and validation requirements where applicable.",
+          "useWhen": "Planning API endpoints before implementation.",
+          "categoryId": "07",
+          "placeholders": [
+            "[APPLICATION MODULE]"
+          ]
+        },
+        {
+          "id": "7.3",
+          "title": "API Implementation",
+          "prompt": "Implement the following API endpoints using [BACKEND STACK]: [ENDPOINT REQUIREMENTS].\n\nInclude route definitions, controllers, service logic, input validation, database interactions, authentication, authorisation and error handling. Provide sample requests and responses for successful and unsuccessful operations.",
+          "useWhen": "Building backend endpoints.",
+          "categoryId": "07",
+          "placeholders": [
+            "[BACKEND STACK]",
+            "[ENDPOINT REQUIREMENTS]"
+          ]
+        },
+        {
+          "id": "7.4",
+          "title": "API Integration and Debugging",
+          "prompt": "Help diagnose the following API integration problem: [ERROR/BEHAVIOUR].\n\nReview the frontend request, backend endpoint, authentication headers, request payload, response structure, network behaviour and server logs. Identify the root cause and provide a step-by-step solution.\n\nAvoid changing unrelated functionality.",
+          "useWhen": "Connecting frontend applications to backend services or fixing API errors.",
+          "categoryId": "07",
+          "placeholders": [
+            "[ERROR/BEHAVIOUR]"
+          ]
+        },
+        {
+          "id": "7.5",
+          "title": "API Documentation",
+          "prompt": "Generate API documentation for [APPLICATION API] using [OPENAPI/SWAGGER OR OTHER FORMAT].\n\nDocument endpoints, methods, authentication requirements, request schemas, response schemas, status codes, error responses, pagination and example requests. Organise the documentation by module.",
+          "useWhen": "Creating developer-facing API documentation.",
+          "categoryId": "07",
+          "placeholders": [
+            "[APPLICATION API]",
+            "[OPENAPI/SWAGGER OR OTHER FORMAT]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "08",
+      "slug": "authentication-authorisation-and-user-management",
+      "title": "Authentication, Authorisation and User Management",
+      "sourceTitle": "AUTHENTICATION, AUTHORISATION AND USER MANAGEMENT",
+      "intro": "This category covers identity, access control and user account functionality.",
+      "prompts": [
+        {
+          "id": "8.1",
+          "title": "Authentication System Design",
+          "prompt": "Design a secure authentication system for [APPLICATION NAME] using [AUTHENTICATION PROVIDER/TECHNOLOGY].\n\nCover registration, login, logout, email verification, password recovery, session management, token handling, account locking and security considerations. Explain the authentication flow and required database structures.",
+          "useWhen": "Planning the application's authentication functionality.",
+          "categoryId": "08",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[AUTHENTICATION PROVIDER/TECHNOLOGY]"
+          ]
+        },
+        {
+          "id": "8.2",
+          "title": "Role-Based Access Control (RBAC)",
+          "prompt": "Design a role-based access control system for [APPLICATION NAME].\n\nThe application has the following roles: [USER ROLES].\n\nCreate a permission matrix showing which roles can view, create, edit, delete, approve and manage each module. Explain how permissions should be enforced in the frontend, backend and database.",
+          "useWhen": "Applications have different user roles and access levels.",
+          "categoryId": "08",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[USER ROLES]"
+          ]
+        },
+        {
+          "id": "8.3",
+          "title": "User Registration and Account Management",
+          "prompt": "Design the user account management module for [APPLICATION NAME].\n\nCover registration, profile creation, profile updates, account verification, password changes, account deactivation and account deletion. Define validation rules, database fields, API endpoints and permission requirements.",
+          "useWhen": "Building user account functionality.",
+          "categoryId": "08",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "8.4",
+          "title": "Session and Token Management",
+          "prompt": "Review the session and token management approach for [APPLICATION NAME] using [AUTHENTICATION TECHNOLOGY].\n\nEvaluate access-token expiry, refresh-token rotation, secure storage, session invalidation, logout behaviour, concurrent sessions and protection against token theft. Recommend a secure implementation.",
+          "useWhen": "Improving authentication security.",
+          "categoryId": "08",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[AUTHENTICATION TECHNOLOGY]"
+          ]
+        },
+        {
+          "id": "8.5",
+          "title": "Multi-Factor Authentication",
+          "prompt": "Design a multi-factor authentication system for [APPLICATION NAME].\n\nEvaluate available methods such as authenticator applications, email verification and passkeys. Define enrolment, verification, recovery, backup codes, account recovery and enforcement policies. Explain the database and API requirements.",
+          "useWhen": "Adding additional verification to user accounts.",
+          "categoryId": "08",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "09",
+      "slug": "database-design-and-management",
+      "title": "Database Design and Management",
+      "sourceTitle": "DATABASE DESIGN AND MANAGEMENT",
+      "intro": "Database engineering is a foundational part of every application. This category covers data structures, relationships, integrity and database changes.",
+      "prompts": [
+        {
+          "id": "9.1",
+          "title": "Database Architecture Design",
+          "prompt": "Act as a senior database architect. Design a database architecture for [APPLICATION NAME] using [DATABASE TECHNOLOGY].\n\nIdentify the required tables, columns, data types, primary keys, foreign keys, indexes, constraints and relationships. Explain the purpose of each table and how the database supports the application's requirements.",
+          "useWhen": "Designing the database before development.",
+          "categoryId": "09",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[DATABASE TECHNOLOGY]"
+          ]
+        },
+        {
+          "id": "9.2",
+          "title": "Entity Relationship Diagram (ERD)",
+          "prompt": "Create a complete Entity Relationship Diagram for [APPLICATION NAME].\n\nIdentify all entities, attributes, primary keys, foreign keys, one-to-one, one-to-many and many-to-many relationships. Include junction tables and explain important relationship rules.\n\nProvide the diagram in Mermaid ER notation.",
+          "useWhen": "Visualising database relationships.",
+          "categoryId": "09",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "9.3",
+          "title": "Database Normalisation",
+          "prompt": "Review the following database schema: [DATABASE SCHEMA].\n\nEvaluate its structure against first, second and third normal forms where appropriate. Identify duplicated data, update anomalies, unnecessary relationships and opportunities for better organisation.\n\nRecommend a revised schema while considering application performance.",
+          "useWhen": "Improving database structure and reducing data duplication.",
+          "categoryId": "09",
+          "placeholders": [
+            "[DATABASE SCHEMA]"
+          ]
+        },
+        {
+          "id": "9.4",
+          "title": "Database Migrations",
+          "prompt": "Create a database migration plan for the following change: [DATABASE CHANGE].\n\nInclude the current schema, proposed schema, migration scripts, data transformation requirements, dependencies, validation steps, deployment sequence and rollback plan. Ensure existing production data is preserved.",
+          "useWhen": "Changing a database schema safely.",
+          "categoryId": "09",
+          "placeholders": [
+            "[DATABASE CHANGE]"
+          ]
+        },
+        {
+          "id": "9.5",
+          "title": "Database Security and Row-Level Security",
+          "prompt": "Review the database security configuration for [DATABASE TECHNOLOGY], especially [TABLES/MODULES].\n\nEvaluate access policies, user ownership, Row-Level Security, privileged operations, database credentials and unauthorised access risks. Provide appropriate security policies and SQL examples.",
+          "useWhen": "Protecting application data at database level.",
+          "categoryId": "09",
+          "placeholders": [
+            "[DATABASE TECHNOLOGY]",
+            "[TABLES/MODULES]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "slug": "third-party-integrations-and-external-services",
+      "title": "Third-Party Integrations and External Services",
+      "sourceTitle": "THIRD-PARTY INTEGRATIONS AND EXTERNAL SERVICES",
+      "intro": "This category covers connecting applications to external platforms and services.",
+      "prompts": [
+        {
+          "id": "10.1",
+          "title": "Third-Party Integration Planning",
+          "prompt": "Plan the integration of [EXTERNAL SERVICE] into [APPLICATION NAME].\n\nExplain the integration architecture, authentication method, API requirements, data exchanged, request flow, error handling, rate limits, dependencies and security considerations. Identify what happens when the external service is unavailable.",
+          "useWhen": "Integrating external platforms or services.",
+          "categoryId": "10",
+          "placeholders": [
+            "[EXTERNAL SERVICE]",
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "10.2",
+          "title": "Payment Gateway Integration",
+          "prompt": "Design a payment integration using [PAYMENT PROVIDER] for [APPLICATION TYPE].\n\nCover payment initiation, checkout, transaction references, successful and failed payments, webhook verification, refunds, reconciliation, duplicate transaction prevention and transaction records. Include required database tables and API endpoints.",
+          "useWhen": "Implementing online payments.",
+          "categoryId": "10",
+          "placeholders": [
+            "[PAYMENT PROVIDER]",
+            "[APPLICATION TYPE]"
+          ]
+        },
+        {
+          "id": "10.3",
+          "title": "Email and Notification Integration",
+          "prompt": "Design an email and notification system for [APPLICATION NAME] using [EMAIL/SMS/PUSH PROVIDER].\n\nIdentify notification events, templates, recipients, delivery methods, retry policies, failure handling, user preferences and notification logs. Explain how notifications should be triggered by application events.",
+          "useWhen": "Adding automated notifications.",
+          "categoryId": "10",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[EMAIL/SMS/PUSH PROVIDER]"
+          ]
+        },
+        {
+          "id": "10.4",
+          "title": "Calendar and Scheduling Integration",
+          "prompt": "Design a scheduling integration for [APPLICATION NAME] using [GOOGLE CALENDAR/OUTLOOK/ICALENDAR].\n\nCover event creation, updates, cancellations, time zones, attendee information, recurring events, synchronisation and conflict handling. Define the required API operations and database fields.",
+          "useWhen": "Building appointment and meeting scheduling functionality.",
+          "categoryId": "10",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[GOOGLE CALENDAR/OUTLOOK/ICALENDAR]"
+          ]
+        },
+        {
+          "id": "10.5",
+          "title": "Webhook Architecture",
+          "prompt": "Design a webhook processing system for [APPLICATION NAME] integrating with [EXTERNAL SERVICE].\n\nCover event verification, signatures, payload validation, duplicate event prevention, idempotency, asynchronous processing, retries, failure queues and logging. Provide example webhook payloads and processing flows.",
+          "useWhen": "Receiving automated events from external platforms.",
+          "categoryId": "10",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[EXTERNAL SERVICE]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "slug": "file-storage-and-media-management",
+      "title": "File Storage and Media Management",
+      "sourceTitle": "FILE STORAGE AND MEDIA MANAGEMENT",
+      "intro": "This category handles documents, images, uploads and other application files.",
+      "prompts": [
+        {
+          "id": "11.1",
+          "title": "File Upload System",
+          "prompt": "Design a file upload system for [APPLICATION NAME] using [STORAGE PROVIDER].\n\nDefine supported file types, maximum sizes, upload validation, storage structure, file naming, access permissions, metadata and error handling. Include the required database fields and API endpoints.",
+          "useWhen": "Allowing users to upload documents or media.",
+          "categoryId": "11",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[STORAGE PROVIDER]"
+          ]
+        },
+        {
+          "id": "11.2",
+          "title": "Document Management System",
+          "prompt": "Design a document management module for [APPLICATION NAME].\n\nCover document upload, categorisation, metadata, ownership, permissions, version history, search, downloads, archiving and deletion. Explain how documents relate to users and other application records.",
+          "useWhen": "Managing application documents.",
+          "categoryId": "11",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "11.3",
+          "title": "Image Optimisation and Media Delivery",
+          "prompt": "Create an image optimisation strategy for [APPLICATION NAME].\n\nCover image formats, compression, resizing, responsive images, thumbnails, lazy loading, caching and CDN delivery. Explain how to maintain acceptable visual quality while reducing loading times and storage costs.",
+          "useWhen": "Improving image-heavy applications.",
+          "categoryId": "11",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "11.4",
+          "title": "Secure File Access",
+          "prompt": "Review the security of the file storage implementation in [APPLICATION NAME].\n\nEvaluate public versus private storage, signed URLs, file ownership, access permissions, upload validation, malicious file risks and unauthorised downloads. Recommend a secure access architecture.",
+          "useWhen": "Protecting sensitive uploaded documents.",
+          "categoryId": "11",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "slug": "mobile-application-and-responsive-development",
+      "title": "Mobile Application and Responsive Development",
+      "sourceTitle": "MOBILE APPLICATION AND RESPONSIVE DEVELOPMENT",
+      "intro": "This category ensures that web applications work correctly across mobile devices and can support mobile-specific capabilities.",
+      "prompts": [
+        {
+          "id": "12.1",
+          "title": "Mobile-First Development",
+          "prompt": "Adapt [APPLICATION NAME] using a mobile-first development approach.\n\nReview page layouts, navigation, typography, touch targets, forms, tables, menus and interactive elements. Define how each component should behave on mobile before scaling to tablet and desktop.",
+          "useWhen": "Developing or adapting an application for mobile users.",
+          "categoryId": "12",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "12.2",
+          "title": "Progressive Web Application (PWA)",
+          "prompt": "Design a Progressive Web Application strategy for [APPLICATION NAME] using [FRAMEWORK].\n\nCover web app manifests, service workers, installation, caching, offline behaviour, update management, push notifications and platform limitations. Identify the required configuration and implementation steps.",
+          "useWhen": "Making a web application installable and more app-like.",
+          "categoryId": "12",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[FRAMEWORK]"
+          ]
+        },
+        {
+          "id": "12.3",
+          "title": "Offline Functionality and Synchronisation",
+          "prompt": "Design offline functionality for [APPLICATION MODULE].\n\nExplain local data storage, offline actions, queued requests, reconnection handling, synchronisation, conflict resolution and data consistency. Identify which features can safely work offline and which require an active connection.",
+          "useWhen": "Supporting users with unreliable internet connectivity.",
+          "categoryId": "12",
+          "placeholders": [
+            "[APPLICATION MODULE]"
+          ]
+        },
+        {
+          "id": "12.4",
+          "title": "Mobile Performance Audit",
+          "prompt": "Audit [APPLICATION NAME] for mobile performance.\n\nEvaluate loading time, JavaScript execution, image sizes, layout shifts, network requests, responsiveness and battery-intensive operations. Recommend improvements and measurable performance targets.",
+          "useWhen": "Improving performance on mobile devices.",
+          "categoryId": "12",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "13",
+      "slug": "security-privacy-and-regulatory-compliance",
+      "title": "Security, Privacy and Regulatory Compliance",
+      "sourceTitle": "SECURITY, PRIVACY AND REGULATORY COMPLIANCE",
+      "intro": "This category addresses the protection of application users, systems and information.",
+      "prompts": [
+        {
+          "id": "13.1",
+          "title": "Application Security Audit",
+          "prompt": "Act as an application security specialist. Audit [APPLICATION NAME] using [TECHNOLOGY STACK].\n\nReview authentication, authorisation, input validation, SQL injection, cross-site scripting, CSRF, session security, API exposure, secrets management, file uploads and database access.\n\nClassify findings by severity, explain their impact and provide remediation steps. Do not expose or reproduce real credentials.",
+          "useWhen": "Reviewing application security before release.",
+          "categoryId": "13",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[TECHNOLOGY STACK]"
+          ]
+        },
+        {
+          "id": "13.2",
+          "title": "OWASP Top 10 Assessment",
+          "prompt": "Assess [APPLICATION NAME] against the current OWASP Top 10 web application security risks.\n\nEvaluate the relevant risks, identify vulnerable implementation areas, provide evidence-based findings and recommend mitigation measures. Include validation and retesting steps for each identified issue.",
+          "useWhen": "Conducting a structured web application security assessment.",
+          "categoryId": "13",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "13.3",
+          "title": "POPIA Compliance Assessment",
+          "prompt": "Act as a South African data protection and software compliance consultant. Assess [APPLICATION NAME] against the Protection of Personal Information Act (POPIA).\n\nIdentify personal information collected, processing purposes, consent or other lawful grounds, retention requirements, user rights, access controls, third-party processors, security safeguards and breach response procedures.\n\nProduce a compliance gap checklist and practical technical recommendations. Flag matters requiring legal or Information Officer review.",
+          "useWhen": "Developing applications that process personal information in South Africa.",
+          "categoryId": "13",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "13.4",
+          "title": "GDPR Compliance Assessment",
+          "prompt": "Assess [APPLICATION NAME] against applicable GDPR requirements.\n\nReview lawful processing, transparency, consent where required, data minimisation, retention, user rights, data portability, deletion, processor agreements, international transfers and breach management.\n\nIdentify technical and operational gaps and recommend corrective actions. Flag legal interpretations for qualified review.",
+          "useWhen": "Developing applications that process personal data covered by GDPR.",
+          "categoryId": "13",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "13.5",
+          "title": "Data Protection and Privacy Implementation",
+          "prompt": "Design a privacy-by-design implementation for [APPLICATION NAME].\n\nDefine data collection boundaries, consent management, privacy notices, data retention, deletion workflows, access logging, encryption, user data export and breach handling.\n\nIdentify the database changes, API endpoints and administrative controls required.",
+          "useWhen": "Implementing privacy safeguards from the beginning of development.",
+          "categoryId": "13",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "14",
+      "slug": "testing-and-quality-assurance",
+      "title": "Testing and Quality Assurance",
+      "sourceTitle": "TESTING AND QUALITY ASSURANCE",
+      "intro": "This category ensures that application functionality works correctly and remains reliable when changes are introduced.",
+      "prompts": [
+        {
+          "id": "14.1",
+          "title": "Software Test Strategy",
+          "prompt": "Create a comprehensive test strategy for [APPLICATION NAME].\n\nIdentify testing levels, scope, test environments, test data, responsibilities, entry and exit criteria and reporting procedures. Include functional, regression, integration, performance, accessibility and security testing.",
+          "useWhen": "Establishing the application's overall QA approach.",
+          "categoryId": "14",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "14.2",
+          "title": "Unit Testing",
+          "prompt": "Create unit tests for the following code or module: [CODE/MODULE].\n\nIdentify individual functions, expected inputs, outputs, edge cases, invalid data and error conditions. Provide test cases and implementation examples using [TESTING FRAMEWORK].",
+          "useWhen": "Testing individual functions and components.",
+          "categoryId": "14",
+          "placeholders": [
+            "[CODE/MODULE]",
+            "[TESTING FRAMEWORK]"
+          ]
+        },
+        {
+          "id": "14.3",
+          "title": "Integration Testing",
+          "prompt": "Design integration tests for [APPLICATION MODULES].\n\nIdentify the components and services that communicate, the data exchanged, expected results, failure scenarios and dependencies. Include database, API, authentication and third-party integration tests where relevant.",
+          "useWhen": "Testing communication between application components.",
+          "categoryId": "14",
+          "placeholders": [
+            "[APPLICATION MODULES]"
+          ]
+        },
+        {
+          "id": "14.4",
+          "title": "End-to-End Testing",
+          "prompt": "Create end-to-end test scenarios for [USER WORKFLOWS].\n\nCover complete user journeys, including login, navigation, data submission, approvals, updates and expected outcomes. Include valid and invalid scenarios, test data, preconditions and expected results using [E2E TESTING FRAMEWORK].",
+          "useWhen": "Testing complete application workflows.",
+          "categoryId": "14",
+          "placeholders": [
+            "[USER WORKFLOWS]",
+            "[E2E TESTING FRAMEWORK]"
+          ]
+        },
+        {
+          "id": "14.5",
+          "title": "Regression Testing",
+          "prompt": "Create a regression testing checklist for [APPLICATION NAME] following the proposed change: [CHANGE DESCRIPTION].\n\nIdentify existing functionality that may be affected, related modules, dependencies and critical workflows. Provide test cases to verify that previous functionality remains operational.",
+          "useWhen": "Checking that new changes have not broken existing features.",
+          "categoryId": "14",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[CHANGE DESCRIPTION]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "15",
+      "slug": "performance-scalability-and-optimisation",
+      "title": "Performance, Scalability and Optimisation",
+      "sourceTitle": "PERFORMANCE, SCALABILITY AND OPTIMISATION",
+      "intro": "This category focuses on application speed, resource efficiency and the ability to handle growth.",
+      "prompts": [
+        {
+          "id": "15.1",
+          "title": "Application Performance Audit",
+          "prompt": "Conduct a performance audit of [APPLICATION NAME].\n\nEvaluate frontend rendering, backend response times, database queries, network requests, asset sizes, caching and third-party dependencies. Identify bottlenecks, prioritise improvements and provide measurable performance targets.",
+          "useWhen": "Investigating a slow application.",
+          "categoryId": "15",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "15.2",
+          "title": "Database Query Optimisation",
+          "prompt": "Review the following database queries and schema: [SQL/SCHEMA].\n\nIdentify slow queries, missing indexes, inefficient joins, unnecessary data retrieval and potential locking issues. Recommend optimised queries and explain how to measure the improvement.",
+          "useWhen": "Improving database performance.",
+          "categoryId": "15",
+          "placeholders": [
+            "[SQL/SCHEMA]"
+          ]
+        },
+        {
+          "id": "15.3",
+          "title": "Application Scalability Planning",
+          "prompt": "Evaluate how [APPLICATION NAME] will scale as the number of users, transactions and stored records increases.\n\nAssess application architecture, database capacity, caching, background jobs, load balancing, storage and infrastructure. Recommend a phased scaling strategy and identify potential bottlenecks.",
+          "useWhen": "Preparing for increased application usage.",
+          "categoryId": "15",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "15.4",
+          "title": "Caching Strategy",
+          "prompt": "Design a caching strategy for [APPLICATION NAME].\n\nIdentify suitable caching layers, including browser, CDN, application and database caching. Define cache keys, expiration policies, invalidation rules, consistency requirements and sensitive-data exclusions.",
+          "useWhen": "Reducing repeated processing and improving response times.",
+          "categoryId": "15",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "15.5",
+          "title": "Core Web Vitals Optimisation",
+          "prompt": "Audit [WEBSITE URL] for Google Core Web Vitals.\n\nEvaluate Largest Contentful Paint, Interaction to Next Paint and Cumulative Layout Shift. Identify the underlying causes of poor scores and provide prioritised frontend, image, font and server-side improvements.",
+          "useWhen": "Improving website loading and interaction performance.",
+          "categoryId": "15",
+          "placeholders": [
+            "[WEBSITE URL]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16",
+      "slug": "seo-analytics-and-business-intelligence",
+      "title": "SEO, Analytics and Business Intelligence",
+      "sourceTitle": "SEO, ANALYTICS AND BUSINESS INTELLIGENCE",
+      "intro": "This category ensures that applications are discoverable and that teams can understand how users interact with them.",
+      "prompts": [
+        {
+          "id": "16.1",
+          "title": "Technical SEO Audit",
+          "prompt": "Conduct a technical SEO audit of [WEBSITE URL].\n\nReview page titles, meta descriptions, headings, URLs, canonical tags, indexing, robots.txt, XML sitemaps, structured data, internal links, mobile usability and page performance.\n\nIdentify problems and provide a prioritised correction plan.",
+          "useWhen": "Improving website visibility in search engines.",
+          "categoryId": "16",
+          "placeholders": [
+            "[WEBSITE URL]"
+          ]
+        },
+        {
+          "id": "16.2",
+          "title": "SEO Implementation",
+          "prompt": "Create an SEO implementation plan for [WEBSITE NAME] targeting [INDUSTRY/KEYWORDS/LOCATION].\n\nDefine page-level metadata, keyword targeting, content structure, internal linking, structured data and local SEO requirements. Provide practical implementation examples.",
+          "useWhen": "Implementing SEO during website development.",
+          "categoryId": "16",
+          "placeholders": [
+            "[WEBSITE NAME]",
+            "[INDUSTRY/KEYWORDS/LOCATION]"
+          ]
+        },
+        {
+          "id": "16.3",
+          "title": "Analytics Integration",
+          "prompt": "Design an analytics implementation for [APPLICATION NAME] using [ANALYTICS PLATFORM].\n\nIdentify the important events, conversions, page views, user journeys, custom properties and reporting requirements. Explain how events should be triggered and how privacy and consent requirements affect tracking.",
+          "useWhen": "Measuring application usage and engagement.",
+          "categoryId": "16",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[ANALYTICS PLATFORM]"
+          ]
+        },
+        {
+          "id": "16.4",
+          "title": "Dashboard and KPI Reporting",
+          "prompt": "Design a reporting dashboard for [BUSINESS/USER ROLE].\n\nIdentify relevant KPIs, data sources, calculations, filters, visualisations, date ranges and export functionality. Explain how each metric supports business decisions and how access should differ between roles.",
+          "useWhen": "Building business intelligence and reporting functionality.",
+          "categoryId": "16",
+          "placeholders": [
+            "[BUSINESS/USER ROLE]"
+          ]
+        },
+        {
+          "id": "16.5",
+          "title": "Analytics Data Quality Audit",
+          "prompt": "Review the analytics implementation for [APPLICATION NAME].\n\nIdentify missing events, duplicate tracking, inconsistent naming, incorrect conversion definitions, incomplete properties and reporting inaccuracies. Provide a corrected event-tracking specification and validation checklist.",
+          "useWhen": "Ensuring analytics data is accurate and reliable.",
+          "categoryId": "16",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "17",
+      "slug": "artificial-intelligence-and-automation",
+      "title": "Artificial Intelligence and Automation",
+      "sourceTitle": "ARTIFICIAL INTELLIGENCE AND AUTOMATION",
+      "intro": "This category covers applications that incorporate AI models, intelligent workflows and automated processes.",
+      "prompts": [
+        {
+          "id": "17.1",
+          "title": "AI Feature Planning",
+          "prompt": "Act as a senior AI solutions architect. Evaluate the possibility of incorporating AI into [APPLICATION NAME].\n\nIdentify suitable AI features, user benefits, required data, model options, API requirements, costs, risks and limitations. Separate practical MVP features from advanced future enhancements.",
+          "useWhen": "Identifying opportunities for AI integration.",
+          "categoryId": "17",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "17.2",
+          "title": "AI Chatbot Development",
+          "prompt": "Design an AI chatbot for [APPLICATION NAME] using [AI PROVIDER/MODEL].\n\nDefine its purpose, user interactions, system instructions, knowledge sources, conversation flow, API architecture, fallback responses, escalation rules and security boundaries.\n\nExplain how the chatbot will communicate with the application backend.",
+          "useWhen": "Building an AI-powered chatbot.",
+          "categoryId": "17",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[AI PROVIDER/MODEL]"
+          ]
+        },
+        {
+          "id": "17.3",
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "prompt": "Design a Retrieval-Augmented Generation system for [APPLICATION NAME].\n\nExplain document ingestion, text extraction, chunking, embeddings, vector storage, retrieval, context construction, model generation and source citations. Include database structures, processing workflows, access control and evaluation methods.",
+          "useWhen": "Building AI features that answer questions using company or application documents.",
+          "categoryId": "17",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "17.4",
+          "title": "AI Agent Workflow Design",
+          "prompt": "Design an AI agent workflow for [BUSINESS PROCESS].\n\nDefine the agent's responsibilities, available tools, input data, decision points, permissions, validation rules, approval requirements and outputs. Include error handling, audit logs, human intervention and restrictions on high-impact actions.",
+          "useWhen": "Automating multi-step business processes with AI.",
+          "categoryId": "17",
+          "placeholders": [
+            "[BUSINESS PROCESS]"
+          ]
+        },
+        {
+          "id": "17.5",
+          "title": "AI Safety and Evaluation",
+          "prompt": "Create an AI safety and evaluation framework for [AI FEATURE].\n\nEvaluate hallucinations, incorrect outputs, prompt injection, data leakage, bias, unsafe responses and unauthorised tool use. Define evaluation datasets, success metrics, human review requirements, monitoring and fallback behaviour.",
+          "useWhen": "Testing and securing AI-powered application features.",
+          "categoryId": "17",
+          "placeholders": [
+            "[AI FEATURE]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "18",
+      "slug": "devops-version-control-and-ci-cd",
+      "title": "DevOps, Version Control and CI/CD",
+      "sourceTitle": "DEVOPS, VERSION CONTROL AND CI/CD",
+      "intro": "This category covers source code management, automated testing, build pipelines and deployment workflows.",
+      "prompts": [
+        {
+          "id": "18.1",
+          "title": "Git Repository Setup",
+          "prompt": "Design a Git repository structure and collaboration workflow for [PROJECT NAME].\n\nDefine branch naming, main development branches, feature branches, commit conventions, pull requests, code reviews, merge policies and release tagging. Include a recommended workflow for a small development team.",
+          "useWhen": "Establishing team development practices.",
+          "categoryId": "18",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "18.2",
+          "title": "CI/CD Pipeline Design",
+          "prompt": "Design a CI/CD pipeline for [APPLICATION NAME] using [CI/CD PLATFORM].\n\nDefine source triggers, dependency installation, linting, automated tests, builds, security checks, deployment stages and failure notifications. Explain how code moves between development, staging and production.",
+          "useWhen": "Automating software integration and deployment.",
+          "categoryId": "18",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[CI/CD PLATFORM]"
+          ]
+        },
+        {
+          "id": "18.3",
+          "title": "Automated Deployment Configuration",
+          "prompt": "Create a deployment workflow for [APPLICATION NAME] using [HOSTING PLATFORM] and [TECHNOLOGY STACK].\n\nInclude build commands, environment variables, secrets, database migrations, deployment checks, health checks and post-deployment verification. Explain how failed deployments should be handled.",
+          "useWhen": "Automating application deployment.",
+          "categoryId": "18",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[HOSTING PLATFORM]",
+            "[TECHNOLOGY STACK]"
+          ]
+        },
+        {
+          "id": "18.4",
+          "title": "Environment Management",
+          "prompt": "Design environment management for [APPLICATION NAME].\n\nDefine development, testing, staging and production environments. Specify environment variables, database separation, credentials, configuration differences, access controls and data-handling rules.\n\nExplain how configuration changes should move safely between environments.",
+          "useWhen": "Managing multiple application environments.",
+          "categoryId": "18",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "18.5",
+          "title": "Code Review and Pull Request Standards",
+          "prompt": "Create a code review and pull request standard for [DEVELOPMENT TEAM].\n\nDefine review responsibilities, required descriptions, testing evidence, security checks, coding standards, approval requirements and merge conditions. Include a reusable pull request checklist.",
+          "useWhen": "Improving code quality and team collaboration.",
+          "categoryId": "18",
+          "placeholders": [
+            "[DEVELOPMENT TEAM]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "19",
+      "slug": "hosting-infrastructure-dns-and-release-management",
+      "title": "Hosting, Infrastructure, DNS and Release Management",
+      "sourceTitle": "HOSTING, INFRASTRUCTURE, DNS AND RELEASE MANAGEMENT",
+      "intro": "This category addresses where applications run, how users access them and how releases are managed.",
+      "prompts": [
+        {
+          "id": "19.1",
+          "title": "Hosting Architecture Selection",
+          "prompt": "Evaluate hosting options for [APPLICATION NAME] using [TECHNOLOGY STACK].\n\nCompare [HOSTING OPTIONS] based on cost, scalability, reliability, security, deployment complexity, database support, backups and maintenance. Recommend an appropriate hosting architecture for the expected application workload.",
+          "useWhen": "Choosing infrastructure for an application.",
+          "categoryId": "19",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[TECHNOLOGY STACK]",
+            "[HOSTING OPTIONS]"
+          ]
+        },
+        {
+          "id": "19.2",
+          "title": "Domain and DNS Configuration",
+          "prompt": "Prepare a domain and DNS configuration plan for [DOMAIN NAME] hosted on [HOSTING PROVIDER].\n\nExplain the required A, AAAA, CNAME, MX, TXT and other relevant DNS records. Include nameserver considerations, subdomains, propagation, SSL certificate validation and rollback precautions.\n\nDo not recommend changing existing records without first documenting their current values and purpose.",
+          "useWhen": "Connecting a domain to a website or application.",
+          "categoryId": "19",
+          "placeholders": [
+            "[DOMAIN NAME]",
+            "[HOSTING PROVIDER]"
+          ]
+        },
+        {
+          "id": "19.3",
+          "title": "SSL and HTTPS Configuration",
+          "prompt": "Design an SSL/TLS configuration for [DOMAIN NAME] using [HOSTING PROVIDER].\n\nCover certificate issuance, domain validation, renewal, HTTPS redirection, secure cookies, mixed-content prevention and certificate monitoring. Provide verification steps.",
+          "useWhen": "Securing application communication.",
+          "categoryId": "19",
+          "placeholders": [
+            "[DOMAIN NAME]",
+            "[HOSTING PROVIDER]"
+          ]
+        },
+        {
+          "id": "19.4",
+          "title": "Production Release Checklist",
+          "prompt": "Create a production release checklist for [APPLICATION NAME].\n\nCover code review, testing, database migrations, backups, environment variables, security, DNS, SSL, integrations, monitoring, user permissions and deployment verification.\n\nInclude approval requirements and a rollback plan.",
+          "useWhen": "Preparing to launch an application or release a major update.",
+          "categoryId": "19",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "19.5",
+          "title": "Backup and Disaster Recovery",
+          "prompt": "Create a backup and disaster recovery strategy for [APPLICATION NAME].\n\nDefine database and file backups, backup frequency, retention, encryption, storage locations, recovery point objectives, recovery time objectives and restoration procedures. Include backup verification and disaster recovery testing.",
+          "useWhen": "Protecting application data against loss or infrastructure failure.",
+          "categoryId": "19",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "20",
+      "slug": "monitoring-logging-and-incident-management",
+      "title": "Monitoring, Logging and Incident Management",
+      "sourceTitle": "MONITORING, LOGGING AND INCIDENT MANAGEMENT",
+      "intro": "This category ensures that teams can detect, investigate and resolve problems after deployment.",
+      "prompts": [
+        {
+          "id": "20.1",
+          "title": "Application Monitoring Setup",
+          "prompt": "Design an application monitoring strategy for [APPLICATION NAME] using [MONITORING PLATFORM].\n\nIdentify important metrics, uptime checks, response times, error rates, database health, resource utilisation and external service availability. Define alert thresholds and escalation procedures.",
+          "useWhen": "Monitoring a live application.",
+          "categoryId": "20",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[MONITORING PLATFORM]"
+          ]
+        },
+        {
+          "id": "20.2",
+          "title": "Error Logging and Tracking",
+          "prompt": "Design a centralised error logging system for [APPLICATION NAME].\n\nDefine frontend and backend logging, error categories, severity levels, timestamps, request IDs, stack traces and contextual information. Include log retention, sensitive-data redaction and access restrictions.",
+          "useWhen": "Improving error visibility and debugging.",
+          "categoryId": "20",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "20.3",
+          "title": "Incident Response Plan",
+          "prompt": "Create an incident response plan for [APPLICATION NAME].\n\nDefine incident severity levels, detection, investigation, containment, communication, recovery and post-incident review. Identify responsibilities, escalation contacts, evidence collection and documentation requirements.",
+          "useWhen": "Preparing for production incidents.",
+          "categoryId": "20",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "20.4",
+          "title": "Uptime and Availability Strategy",
+          "prompt": "Create an uptime and availability strategy for [APPLICATION NAME].\n\nDefine service availability targets, health checks, dependency monitoring, failure detection, retry policies and recovery mechanisms. Explain how downtime should be measured and communicated.",
+          "useWhen": "Improving production reliability.",
+          "categoryId": "20",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "20.5",
+          "title": "Production Issue Investigation",
+          "prompt": "Act as a senior production support engineer. Investigate the following production issue: [ERROR/INCIDENT DESCRIPTION].\n\nReview the available logs, timestamps, affected users, recent deployments, database activity and external dependencies. Identify likely root causes, recommend safe diagnostic steps and provide a recovery plan.\n\nDo not make destructive changes without explicit approval.",
+          "useWhen": "Investigating issues in a live application.",
+          "categoryId": "20",
+          "placeholders": [
+            "[ERROR/INCIDENT DESCRIPTION]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "21",
+      "slug": "technical-documentation-and-project-management",
+      "title": "Technical Documentation and Project Management",
+      "sourceTitle": "TECHNICAL DOCUMENTATION AND PROJECT MANAGEMENT",
+      "intro": "This category ensures that knowledge is documented and that teams can coordinate development effectively.",
+      "prompts": [
+        {
+          "id": "21.1",
+          "title": "Technical Documentation Generation",
+          "prompt": "Generate technical documentation for [APPLICATION NAME] based on [SOURCE CODE/PROJECT FILES].\n\nDocument the application architecture, technology stack, folder structure, modules, database, APIs, authentication, integrations, environment configuration and deployment process.\n\nDistinguish verified implementation details from assumptions or recommendations.",
+          "useWhen": "Documenting an existing application.",
+          "categoryId": "21",
+          "placeholders": [
+            "[APPLICATION NAME]",
+            "[SOURCE CODE/PROJECT FILES]"
+          ]
+        },
+        {
+          "id": "21.2",
+          "title": "System Context Document",
+          "prompt": "Act as a senior full-stack developer and technical analyst. Analyse the existing application [APPLICATION NAME] without modifying any files or functionality.\n\nCreate a comprehensive system context document explaining what the application does, why it exists, its users, modules, workflows, architecture, database, APIs, integrations and business rules.\n\nExplain how the modules connect and provide realistic examples of how users interact with the system. Clearly identify confirmed functionality, inferred behaviour and unknowns.\n\nWrite the document so that a developer or project presenter can confidently understand and explain the application.",
+          "useWhen": "Preparing to present, maintain or hand over an existing application.",
+          "categoryId": "21",
+          "placeholders": [
+            "[APPLICATION NAME]"
+          ]
+        },
+        {
+          "id": "21.3",
+          "title": "Developer Onboarding Documentation",
+          "prompt": "Create an onboarding guide for developers joining [PROJECT NAME].\n\nInclude project setup, prerequisites, repository access, installation, environment configuration, database setup, development commands, coding conventions, Git workflow, testing and deployment instructions.\n\nInclude common setup problems and their solutions.",
+          "useWhen": "Bringing new developers into a project.",
+          "categoryId": "21",
+          "placeholders": [
+            "[PROJECT NAME]"
+          ]
+        },
+        {
+          "id": "21.4",
+          "title": "Task Breakdown and Sprint Planning",
+          "prompt": "Act as an Agile project manager. Break down [FEATURE/PROJECT REQUIREMENTS] into manageable development tasks.\n\nFor each task, provide its description, priority, estimated effort, dependencies, responsible role, acceptance criteria and completion definition. Group related tasks into logical sprints.",
+          "useWhen": "Organising work for a development team.",
+          "categoryId": "21",
+          "placeholders": [
+            "[FEATURE/PROJECT REQUIREMENTS]"
+          ]
+        },
+        {
+          "id": "21.5",
+          "title": "Project Status and Progress Report",
+          "prompt": "Generate a professional project status report for [PROJECT NAME] based on [PROJECT UPDATES].\n\nInclude completed tasks, ongoing work, pending tasks, milestones, blockers, risks, decisions required and upcoming activities. Clearly distinguish completed functionality from planned functionality.",
+          "useWhen": "Reporting development progress to management or stakeholders.",
+          "categoryId": "21",
+          "placeholders": [
+            "[PROJECT NAME]",
+            "[PROJECT UPDATES]"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "22",
+      "slug": "general-purpose-and-expert-assistance-prompts",
+      "title": "General-Purpose and Expert Assistance Prompts",
+      "sourceTitle": "GENERAL-PURPOSE AND EXPERT ASSISTANCE PROMPTS",
+      "intro": "These prompts can be used across any project stage. They help developers investigate problems, make technical decisions and improve the quality of their instructions.",
+      "prompts": [
+        {
+          "id": "22.1",
+          "title": "Act as a Senior Expert",
+          "prompt": "Act as a senior [SPECIALIST ROLE] with extensive experience in [TECHNOLOGY/DOMAIN].\n\nI am working on [PROJECT/PROBLEM]. The current situation is [CONTEXT]. The reason this needs to be addressed is [WHY IT MATTERS]. The expected outcome is [EXPECTED RESULT].\n\nAnalyse the situation, explain the recommended approach, identify risks and provide a practical implementation plan. Consider maintainability, security, scalability and existing project constraints.",
+          "useWhen": "Seeking expert-level assistance on a specific development task.",
+          "categoryId": "22",
+          "placeholders": [
+            "[SPECIALIST ROLE]",
+            "[TECHNOLOGY/DOMAIN]",
+            "[PROJECT/PROBLEM]",
+            "[CONTEXT]",
+            "[WHY IT MATTERS]",
+            "[EXPECTED RESULT]"
+          ]
+        },
+        {
+          "id": "22.2",
+          "title": "Compare Technical Options",
+          "prompt": "Compare the following technologies, approaches or solutions: [OPTION A], [OPTION B] and [OPTION C].\n\nEvaluate them based on [PROJECT REQUIREMENTS]. Compare performance, cost, security, scalability, complexity, maintenance and compatibility.\n\nPresent the findings in a comparison table and recommend the most suitable option with reasons.",
+          "useWhen": "Making technical decisions between alternatives.",
+          "categoryId": "22",
+          "placeholders": [
+            "[OPTION A]",
+            "[OPTION B]",
+            "[OPTION C]",
+            "[PROJECT REQUIREMENTS]"
+          ]
+        },
+        {
+          "id": "22.3",
+          "title": "Ask Questions Before Proceeding",
+          "prompt": "Act as a senior technical consultant. I want to accomplish the following: [TASK/OBJECTIVE].\n\nBefore recommending a solution or writing code, ask me the most important questions needed to understand the situation. Focus on the existing architecture, intended behaviour, business rules, dependencies and expected outcome.\n\nAsk questions in manageable groups. Do not make assumptions or start implementation until the important uncertainties have been addressed.",
+          "useWhen": "A task is unclear or lacks important technical information.",
+          "categoryId": "22",
+          "placeholders": [
+            "[TASK/OBJECTIVE]"
+          ]
+        },
+        {
+          "id": "22.4",
+          "title": "Improve an Existing Prompt",
+          "prompt": "Act as an expert AI prompt engineer specialising in software development.\n\nReview and improve the following prompt: [ORIGINAL PROMPT].\n\nPreserve its original intention while improving context, clarity, objectives, constraints, expected outputs and technical instructions. Add missing information requirements and specific instructions to prevent unintended changes.\n\nReturn a polished, reusable prompt with placeholders where appropriate.",
+          "useWhen": "Improving prompts before using them with AI coding assistants.",
+          "categoryId": "22",
+          "placeholders": [
+            "[ORIGINAL PROMPT]"
+          ]
+        },
+        {
+          "id": "22.5",
+          "title": "Identify What Is Missing",
+          "prompt": "Act as a senior software architect and conduct a gap analysis of [PROJECT/FEATURE/IMPLEMENTATION].\n\nReview the provided requirements, code, architecture or documentation. Identify missing functionality, overlooked edge cases, incomplete workflows, technical risks, security gaps, database issues, dependencies and operational requirements.\n\nRank findings by severity and explain what should be addressed before proceeding.",
+          "useWhen": "Checking whether a project or feature is complete.",
+          "categoryId": "22",
+          "placeholders": [
+            "[PROJECT/FEATURE/IMPLEMENTATION]"
+          ]
+        }
+      ]
+    }
+  ]
+}

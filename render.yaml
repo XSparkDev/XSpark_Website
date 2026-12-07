@@ -1,0 +1,37 @@
+# Render Blueprint — X Spark static site
+#
+# This file is only applied if the service is managed by a Render Blueprint.
+# If the service was created manually in the Render Dashboard, add the same
+# rules under: Service → Settings → Redirects/Rewrites.
+#
+# Render applies a rule only when no file exists at the requested path, so the
+# real .html files keep working and the extensionless URLs serve the same page.
+
+services:
+  - type: web
+    name: xspark-website
+    runtime: static
+    # The site is plain HTML/CSS/JS at the repo root (no build step).
+    staticPublishPath: .
+    routes:
+      # /library → /library/ (directory index)
+      - type: redirect
+        source: /library
+        destination: /library/
+
+      # Extensionless document URLs → the exported static pages
+      - type: rewrite
+        source: /library/devops-strategy
+        destination: /library/devops-strategy.html
+
+      - type: rewrite
+        source: /library/xs-card-gtm-strategy
+        destination: /library/xs-card-gtm-strategy.html
+
+      - type: rewrite
+        source: /library/delivery-framework
+        destination: /library/delivery-framework.html
+
+      - type: rewrite
+        source: /library/prompt-engineering
+        destination: /library/prompt-engineering.html

@@ -1,0 +1,308 @@
+/* ============================================================================
+   X SPARK LIBRARY — PROMPT ENGINEERING PAGE
+   ----------------------------------------------------------------------------
+   Page-specific styles for prompt-engineering.html only. Loaded after
+   library.css; everything is scoped under `.lib` and built on the shared
+   `--lib-*` tokens so the page matches the other library documents.
+   ========================================================================== */
+
+/* Search hint ("/" shortcut) under the search box */
+.prompts-hint {
+  font-size: 12.5px;
+  color: var(--lib-muted-2);
+  margin: 10px 0 0;
+}
+.prompts-hint kbd {
+  font-family: var(--lib-mono);
+  font-size: 11.5px;
+  color: var(--lib-ink);
+  background: var(--lib-card);
+  border: 1px solid var(--lib-card-border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+/* Loading / error state */
+.prompts-status {
+  color: var(--lib-muted);
+  font-size: 15px;
+  padding: 32px 0;
+}
+.prompts-status__btn {
+  margin-top: 14px;
+}
+
+/* "Continue where you left off" banner */
+.prompts-resume {
+  border: 1px solid var(--lib-card-border-hi);
+  background: var(--lib-card);
+  border-radius: var(--lib-r-lg);
+  box-shadow: var(--lib-shadow-1);
+  padding: 20px 22px;
+  margin-bottom: 30px;
+}
+.prompts-resume__h {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--lib-ink);
+  margin: 0 0 6px;
+}
+.prompts-resume__text {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--lib-muted);
+  margin: 0 0 14px;
+}
+.prompts-resume__text strong {
+  color: var(--lib-ink);
+  font-weight: 700;
+}
+.prompts-resume__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.prompts-resume__go {
+  font-family: var(--lib-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--lib-purple);
+  border: 1px solid var(--lib-purple);
+  border-radius: var(--lib-r-pill);
+  padding: 9px 18px;
+  cursor: pointer;
+  transition: background var(--lib-t), border-color var(--lib-t), color var(--lib-t);
+}
+.prompts-resume__go:hover {
+  background: var(--lib-purple-bright);
+  border-color: var(--lib-purple-bright);
+}
+.prompts-resume__clear {
+  font-family: var(--lib-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lib-muted);
+  background: transparent;
+  border: 1px solid var(--lib-card-border);
+  border-radius: var(--lib-r-pill);
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: color var(--lib-t), border-color var(--lib-t), background var(--lib-t);
+}
+.prompts-resume__clear:hover {
+  color: var(--lib-ink);
+  border-color: var(--lib-card-border-hi);
+  background: var(--lib-card-2);
+}
+
+/* Recently copied list (inside the banner) */
+.prompts-recent {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--lib-hair);
+}
+.prompts-recent__label {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--lib-muted-2);
+  margin: 0 0 10px;
+}
+.prompts-recent__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.prompts-recent__btn {
+  font-family: var(--lib-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lib-muted);
+  background: transparent;
+  border: 1px solid var(--lib-card-border);
+  border-radius: var(--lib-r-pill);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: color var(--lib-t), border-color var(--lib-t), background var(--lib-t);
+}
+.prompts-recent__btn:hover {
+  color: var(--lib-ink);
+  border-color: var(--lib-card-border-hi);
+  background: var(--lib-card-2);
+}
+.prompts-recent__btn .prompts-recent__id {
+  font-family: var(--lib-mono);
+  color: var(--lib-purple-bright);
+  margin-right: 6px;
+}
+
+/* Category intro sits above the prompt cards */
+.prompts-intro {
+  margin-bottom: 24px;
+}
+
+/* Prompt cards */
+.prompts-list {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+.prompts-card {
+  scroll-margin-top: calc(var(--lib-nav-h) + 14px);
+}
+/* The shared card hover lift is too much for long prompt cards. */
+.prompts-card:hover {
+  transform: none;
+  background: var(--lib-card);
+}
+.prompts-card[hidden],
+.prompts-cat[hidden],
+.prompts-guide[hidden] {
+  display: none !important;
+}
+.lib-toc__list li[hidden] {
+  display: none !important;
+}
+.prompts-card--flash {
+  animation: prompts-flash 1.6s ease-out 1;
+}
+@keyframes prompts-flash {
+  0% {
+    border-color: var(--lib-card-border-hi);
+    box-shadow: 0 0 0 3px rgba(194, 76, 190, 0.35);
+  }
+  100% {
+    border-color: var(--lib-card-border);
+    box-shadow: var(--lib-shadow-1);
+  }
+}
+
+.prompts-card__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.prompts-card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin-bottom: 0 !important;
+}
+.prompts-card__id {
+  font-family: var(--lib-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lib-purple-bright);
+  background: rgba(194, 76, 190, 0.12);
+  border: 1px solid rgba(194, 76, 190, 0.3);
+  border-radius: var(--lib-r-pill);
+  padding: 2px 9px;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+/* Copy button — top-right of each card */
+.prompts-copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--lib-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--lib-muted);
+  background: transparent;
+  border: 1px solid var(--lib-card-border);
+  border-radius: var(--lib-r-pill);
+  padding: 7px 13px;
+  cursor: pointer;
+  transition: color var(--lib-t), border-color var(--lib-t), background var(--lib-t);
+}
+.prompts-copy svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+.prompts-copy:hover {
+  color: var(--lib-ink);
+  border-color: var(--lib-card-border-hi);
+  background: var(--lib-card-2);
+}
+.prompts-copy--done {
+  color: #fff;
+  background: var(--lib-purple);
+  border-color: var(--lib-purple);
+}
+.prompts-copy--done:hover {
+  color: #fff;
+  background: var(--lib-purple);
+  border-color: var(--lib-purple);
+}
+
+/* Prompt body copy */
+.prompts-text {
+  font-family: var(--lib-serif);
+  font-size: 16.5px;
+  line-height: 1.7;
+  color: var(--lib-body);
+  margin: 16px 0 0;
+}
+.prompts-text:first-of-type {
+  margin-top: 14px;
+}
+/* [PLACEHOLDER] tokens */
+.prompts-token {
+  font-family: var(--lib-mono);
+  font-size: 0.82em;
+  color: var(--lib-purple-bright);
+  background: rgba(194, 76, 190, 0.12);
+  border: 1px solid rgba(194, 76, 190, 0.28);
+  border-radius: 6px;
+  padding: 0.08em 0.38em;
+  overflow-wrap: anywhere;
+}
+/* Search matches */
+.prompts-mark {
+  background: rgba(230, 70, 90, 0.38);
+  color: var(--lib-ink);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* "Use when" line */
+.prompts-usewhen {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--lib-muted);
+  margin: 16px 0 0;
+  padding-top: 13px;
+  border-top: 1px solid var(--lib-hair);
+}
+.prompts-usewhen__label {
+  color: var(--lib-purple-bright);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .prompts-card {
+    padding: 18px;
+  }
+  .prompts-text {
+    font-size: 16px;
+  }
+  .prompts-resume {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prompts-card--flash {
+    animation: none;
+    border-color: var(--lib-card-border-hi);
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "itemCount": 4,
+  "categories": [
+    {
+      "name": "Delivery Process",
+      "slug": "delivery-process",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "name": "Engineering Practice",
+      "slug": "engineering-practice",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "name": "Engineering Strategy",
+      "slug": "engineering-strategy",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "name": "Go-To-Market",
+      "slug": "go-to-market",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    }
+  ],
+  "tags": [
+    {
+      "tag": "90-day plan",
+      "slug": "90-day-plan",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "tag": "AI-assisted development",
+      "slug": "ai-assisted-development",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "AI-first",
+      "slug": "ai-first",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "tag": "AWS",
+      "slug": "aws",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "tag": "Backend",
+      "slug": "backend",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "DevOps",
+      "slug": "devops",
+      "count": 2,
+      "documents": [
+        "devops-strategy",
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "DevSecOps",
+      "slug": "devsecops",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "tag": "Events",
+      "slug": "events",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "Experiments",
+      "slug": "experiments",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "Frontend",
+      "slug": "frontend",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "Governance",
+      "slug": "governance",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "GTM",
+      "slug": "gtm",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "KPIs",
+      "slug": "kpis",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "Managed services",
+      "slug": "managed-services",
+      "count": 1,
+      "documents": [
+        "devops-strategy"
+      ]
+    },
+    {
+      "tag": "Planning",
+      "slug": "planning",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "PLG",
+      "slug": "plg",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "Pricing",
+      "slug": "pricing",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    },
+    {
+      "tag": "Prompts",
+      "slug": "prompts",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "Purple Bee",
+      "slug": "purple-bee",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "Quality gates",
+      "slug": "quality-gates",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "RACI",
+      "slug": "raci",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "Support & SLA",
+      "slug": "support-sla",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "Testing",
+      "slug": "testing",
+      "count": 1,
+      "documents": [
+        "prompt-engineering"
+      ]
+    },
+    {
+      "tag": "XAi Process",
+      "slug": "xai-process",
+      "count": 1,
+      "documents": [
+        "delivery-framework"
+      ]
+    },
+    {
+      "tag": "XS Card",
+      "slug": "xs-card",
+      "count": 1,
+      "documents": [
+        "xs-card-gtm-strategy"
+      ]
+    }
+  ],
+  "search": {
+    "fields": [
+      "title",
+      "description",
+      "category",
+      "tags",
+      "keywords",
+      "toc.label"
+    ],
+    "note": "The hub page searches these fields client-side. See MIGRATION_NOTES.md."
+  },
+  "navigation": [
+    {
+      "label": "Library",
+      "href": "index.html",
+      "slug": null
+    },
+    {
+      "label": "DevOps Strategy",
+      "href": "devops-strategy.html",
+      "slug": "devops-strategy"
+    },
+    {
+      "label": "Go To Market",
+      "href": "xs-card-gtm-strategy.html",
+      "slug": "xs-card-gtm-strategy"
+    },
+    {
+      "label": "Delivery Framework",
+      "href": "delivery-framework.html",
+      "slug": "delivery-framework"
+    },
+    {
+      "label": "Prompt Engineering",
+      "href": "prompt-engineering.html",
+      "slug": "prompt-engineering"
+    }
+  ]
+}
